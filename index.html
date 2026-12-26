@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CHARACTER ARCHIVE | CoC6版</title>
+<title>CHARACTER ARCHIVE | CoC</title>
 <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1416'/%3E%3Cpath d='M32 10l6.5 15.5L54 32l-15.5 6.5L32 54l-6.5-15.5L10 32l15.5-6.5z' fill='%23d8b96b'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%236d93b8'/%3E%3C/svg%3E">
 <style>
 /* ===== Theme & Reset ===== */
@@ -564,9 +564,87 @@ html{scrollbar-gutter:stable}
 .app.sidebar-collapsed .side .kana-head{opacity:0;height:0;margin-top:-6px}
 #settingsView textarea,#settingsView input:not([type=file]){width:100%}
 #settingsView h2{margin-top:0}
-.set-tab{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:6px;margin-bottom:6px}
+.set-tab{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1.3fr) auto;gap:6px;margin-bottom:6px}
 .arcana textarea{width:100%;min-height:80px}
 #autoResume{position:fixed;right:16px;top:12px;z-index:60}
+.half{display:block;font-size:10.5px;font-weight:400;color:var(--muted);text-align:center;white-space:nowrap}
+.spec-bg{display:flex}
+.spec-list{flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.key-star{flex:none;background:transparent;border:0;font-size:18px;padding:0 6px;color:var(--accent);cursor:pointer}
+.spec-bg input[type=checkbox]{width:auto;margin-right:6px;vertical-align:middle}
+.portrait[hidden],.portrait-empty[hidden]{display:none}
+.pick-wrap{display:flex;align-items:center;gap:2px;min-width:0;flex:1}
+.pick-wrap input{flex:1;min-width:0;cursor:pointer}
+.pick-btn{flex:none;padding:2px 7px;font-size:11px}
+.choice-pop{width:200px}
+.choice-row{display:flex;gap:2px}
+.choice-row button:first-child{flex:1}
+.choice-free{display:flex;gap:4px}
+.choice-free input{flex:1;min-width:0}
+.choice-free button{flex:none;padding:4px 8px}
+.choice-extra{font-size:12px;display:flex;gap:6px;align-items:center;margin:0}
+.choice-extra input,#settingsView .check input{width:auto}
+#settingsView .check{display:flex;gap:6px;align-items:center;margin-top:10px}
+.pt-line{display:flex;flex-wrap:wrap;gap:6px 20px}
+.pt-bar{display:inline-block;width:80px;height:6px;margin:0 6px;border-radius:3px;background:var(--line);overflow:hidden;vertical-align:middle}
+.pt-bar i{display:block;height:100%;background:var(--accent)}
+.pt-bar.over i{background:#d0605e}
+.help-bg{display:flex}
+.help-bg .modal{max-height:85vh;overflow-y:auto}
+#helpBody details,.help-bg details{border-bottom:1px solid var(--line);padding:6px 0}
+.help-bg summary,#helpBody summary{cursor:pointer;font-weight:700}
+.dup-bg{display:flex}
+#helpBody p,.help-bg details p{margin:4px 0;line-height:1.7}
+.scn-label-row{height:20px}
+.scn-label-row label,.scn-pl-toggle label{line-height:18px;height:18px;margin:0}
+.scn-label-row .scn-pl-toggle{height:20px;align-items:center}
+.scn-label-row .scn-pl-toggle .btn{transform:none}
+.set-scn{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px}
+#settingsView .set-scn .check{margin:0}
+.scn-kp-row .scn-kp-item.ho-text{flex:1;min-width:0}
+.scn-kp-row .ho-text input{width:100%;min-width:0;text-align:left}
+#autoResume[hidden]{display:none}
+/* 幅に合わせて列数を減らし、欄が潰れたりはみ出したりしないようにする */
+.hero>*{min-width:0}
+.profile{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.budget{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.budget{container-type:inline-size}
+.budget-row{display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:8px 18px}
+@container (max-width:660px){.budget-row{grid-template-columns:repeat(2,minmax(0,250px))}.budget-row>label:nth-child(3){grid-column:2}}
+@container (max-width:430px){.budget-row{grid-template-columns:minmax(0,250px)}.budget-row>label:nth-child(3){grid-column:1}}
+.budget label{grid-template-columns:92px minmax(0,1fr);min-width:0}
+.budget label input,.budget label select{width:100%!important;max-width:142px;min-width:0!important}
+.top{flex-wrap:wrap;gap:8px 16px}
+#sheetView h1{white-space:nowrap;font-size:clamp(17px,5vw,24px)}
+/* 技能表は横スクロールさせず、幅に合わせて余白と列幅を詰める */
+.table-wrap:has(.skill-table){container-type:inline-size}
+@container (max-width:760px){
+  .skill-table{min-width:0;table-layout:fixed;font-size:12px}
+  .skill-table th{padding:6px 1px;letter-spacing:0;font-size:11px}
+  .skill-table th:nth-child(n){width:11%;min-width:0}
+  .skill-table th:nth-child(1){width:28%}
+  .skill-table th:nth-child(2){width:8%}
+  .skill-table th:nth-child(7){width:13%}
+  .skill-table th:nth-child(8){width:7%}
+  .skill-table td,.skill-table td.col-pt,.skill-table td.col-base,.skill-table .name,.skill-table .total{padding:3px 1px;min-width:0;width:auto}
+  .skill-table td input{width:100%;min-width:0;padding:4px 0}
+  .skill-table .name input{padding-left:4px}
+  .skill-table td button{padding:2px 3px}
+  .skill-table .category{padding:7px 8px}
+}
+@container (max-width:460px){
+  .skill-table{font-size:10.5px}
+  .skill-table th{font-size:9.5px}
+  .skill-table th:nth-child(2),.skill-table td.col-base{display:none}
+  .skill-table th:nth-child(1){width:33%}
+  .skill-table th:nth-child(n+3):nth-child(-n+6){width:11.5%}
+  .skill-table th:nth-child(7){width:14%}
+  .skill-table th:nth-child(8){width:7%}
+  .skill-table thead th:nth-child(8){font-size:0}
+  .skill-table .total{font-size:13px}
+  .skill-table .half{font-size:8.5px}
+  .skill-table .name input{padding-left:2px}
+}
 </style>
 </head>
 <body>
@@ -783,12 +861,15 @@ html{scrollbar-gutter:stable}
     </div>
     <div id="settingsView" hidden>
       <div class="list-page-head"><div><p class="list-page-kicker">CHARACTER ARCHIVE</p><h1>設定</h1></div></div>
+      <section class="panel"><h2>使い方・ヘルプ</h2><div id="helpBody"><details open><summary>はじめに</summary><p>初期設定ではデータはブラウザ内に保存されます。</p><p>端末間の自動同期の実装予定はありません。大切なデータは「JSON書き出し」で定期的にバックアップしてください。</p><p>最初に「設定」から貴方の名前を登録すると便利です。</p></details><details><summary>探索者の作成と読み込み</summary><p>サイドバーメニューの「+作成」で6版・7版を選んで新規作成できます。</p><p>「読み込み」では、いあきゃらのテキストファイルや書き出したJSONを取り込めます。</p><p>いあきゃら以外のキャラクターシートサイトへの対応は現状予定していません。</p><p>シナリオの読み込み項目と書き方は、「設定」で変更できます。</p></details><details><summary>キャラクターシート</summary><p>能力値を入れるとステータスを自動で計算します。ダイスで決めることもできます。</p><p>「自動計算」がついているものは手入力にも対応しています。</p><p>「成長」では、現在SAN値の修正と技能の成長を行えます。</p><p>技能名を任意で変更することもできます。</p><p>複製した探索者はグループ化され、切り替えができます。また、サイドバーでの表記も変更できます。</p><p>7版：近接戦闘・射撃・科学は「▾」で内容を選べます。</p></details><details><summary>タブ</summary><p>通過したシナリオ、HO、メモなどを記録します。</p><p>追加するタブは「項目別に分けるタブ」「テキストのみのタブ」から選べます。</p><p>「通過したシナリオ」のKP名・PL名・HO名は「▾」から選べます。また、「シナリオ名(ふりがな)」「HO名」「END名」が見出しに表記されます。</p><p>7版：バックストーリーの記録ができます。キー・コネクションは「☆」で決定できます。</p></details><details><summary>サイドバー</summary><p>上部の「✦」にカーソルを合わせると開きます。</p><p>メニュー内から並び替え、絞り込み、検索が行えます。</p><p>名前順は行ごとに表示されます。他は参照したものが探索者の右側に表示されます。</p></details><details><summary>一覧・カレンダー・同卓者</summary><p>一覧：ここでも並び替え、絞り込み、検索が行えます。</p><p>カレンダー：通過日と誕生日が閲覧できます。</p><p>同卓者：KP、PLとして同卓した回数が統計で閲覧できます。ふりがなの設定もできます。</p></details><details><summary>ココフォリア駒</summary><p>「ココフォリア駒」でコピーすることができ、ココフォリアの盤面にそのまま貼り付けができます。</p><p>載せる技能、ダイス形式(CCB・CC)、末尾の固定表示は「設定」で変更できます。</p></details><details><summary>設定と自動保存</summary><p>固定で追加するタブ、サイトアイコン、指定先への自動保存を設定できます。</p><p>自動保存はPCのChrome・Edge向けの機能です。このページをアプリとしてインストールしてから保存先を選び、ファイル名を指定してください。</p></details><details><summary>困った時は</summary><p>保存に失敗した表示が出たら、すぐにJSONを書き出してください。</p><p>自動保存が止まったときは「自動保存を再開する」を押すか、保存先を選び直してください。ブラウザの閲覧データを削除すると、保存データも消えることがあります。</p><p>なにか問題や要望がありましたら、「早海」へご連絡お願いします。</p></details></div></section>
       <section class="panel"><h2>使用者の名前</h2><p class="hint">PL名の候補の先頭に表示され、シナリオにHOを入力したときのPL欄にも使われます。</p><input id="setSelfName" placeholder="あなたの名前" aria-label="使用者の名前"></section>
-      <section class="panel"><h2>ココフォリア駒</h2><label for="setSkillMode">チャットパレットに載せる技能</label><select id="setSkillMode"><option value="changed">数値を振った技能（と基本の技能）</option><option value="all">すべての技能</option></select>
-        <label for="setPalette" style="margin-top:12px">末尾に固定で表示する内容</label><textarea id="setPalette" rows="16"></textarea><div class="row"><button type="button" id="setPaletteReset" class="ghost">初期の内容に戻す</button></div></section>
-      <section class="panel"><h2>固定で追加するタブ</h2><p class="hint">新規作成・読み込みする探索者に追加されます。</p><div id="setTabs"></div><div class="row"><button type="button" id="setTabAdd" class="primary">＋ タブを追加</button><button type="button" id="setTabApply" class="ghost">既存の探索者にも不足分を追加</button></div></section>
+      <section class="panel"><h2>ココフォリア駒</h2><label for="setSkillMode">チャットパレットに載せる技能</label><select id="setSkillMode"><option value="changed">変更された技能+三大探索技能+回避</option><option value="all">すべての技能</option></select>
+        <label for="setDice6">ダイス形式（6版）</label><select id="setDice6"><option>CCB</option><option>CC</option></select><label for="setDice7">ダイス形式（7版）</label><select id="setDice7"><option>CCB</option><option>CC</option></select>
+        <label class="check"><input type="checkbox" id="setLuckDie">7版：幸運を {幸運} で出力し、駒のステータスに追加する</label><label for="setPalette" style="margin-top:12px">末尾に固定で表示する内容（6版）</label><textarea id="setPalette" rows="16"></textarea><label for="setPalette7" style="margin-top:12px">末尾に固定で表示する内容（7版）</label><textarea id="setPalette7" rows="16"></textarea><div class="row"><button type="button" id="setPaletteReset" class="ghost">初期の内容に戻す</button></div></section>
+      <section class="panel"><h2>テキストから読み込む「通過したシナリオ」の情報</h2><p class="hint">シナリオ名は常に読み込みます。<br>チェックした項目は「書き方」の後から読み込みます。書き方が複数ある場合は「、」で区切ると読み込みます。<br>テキスト内に重複する記述がある際、適切に読み込めないことがあります。</p><div id="setScn"></div><div class="row"><button type="button" id="setScnReset" class="ghost">初期の内容に戻す</button></div></section>
+      <section class="panel"><h2>固定で追加するタブ</h2><p class="hint">新規作成・読み込みする探索者に追加されます。「書き方」を入力したタブは、テキスト内のその後の内容を読み込みます。</p><div id="setTabs"></div><div class="row"><button type="button" id="setTabAdd" class="primary">＋ タブを追加</button><button type="button" id="setTabApply" class="ghost">既存の探索者にも不足分を追加</button></div></section>
       <section class="panel"><h2>指定先への自動保存</h2><p class="hint"><b>自動保存を使う場合は、このページをアプリとしてインストールしてから、保存先を選んでください。</b></p><p class="hint">変更のたびに、選んだJSONファイルへ書き出します。選んだファイルの中身は置き換わるため、新しいファイル名で作成してください。再開の確認で、訪問のたびに許可する（毎回許可する）選択肢を選ぶと、次回から省けます。</p><p id="autoStatus"></p><div class="row"><button type="button" id="autoPick" class="primary">保存先を選ぶ</button><button type="button" id="autoOff" class="ghost" hidden>自動保存を解除</button></div></section>
-      <section class="panel"><h2>タブアイコン</h2><p class="hint" style="margin:0 0 10px">ブラウザのタブに表示されるアイコン（ファビコン）を画像ファイルから設定できます。設定はこのブラウザ内に自動保存されます。</p>
+      <section class="panel"><h2>サイトアイコン</h2><p class="hint" style="margin:0 0 10px">ブラウザのタブに表示されるアイコン（ファビコン）を画像ファイルから設定できます。設定はこのブラウザ内に自動保存されます。</p>
   <div class="favicon-preview">
     <img id="faviconPreviewImg" alt="現在のタブアイコン">
     <div class="favicon-preview-meta">
@@ -810,6 +891,7 @@ html{scrollbar-gutter:stable}
   <h2>新規キャラクター</h2>
   <label>キャラクター名</label><input id="newName" placeholder="名前">
   <label style="margin-top:10px">読み仮名</label><input id="newReading" placeholder="よみがな">
+  <label style="margin-top:10px">版</label><select id="newEdition"><option value="6">6版</option><option value="7">7版</option></select>
   <div class="modal-actions"><button id="cancel">キャンセル</button><button class="primary" id="confirm">作成</button></div>
 </div></div>
 
@@ -941,6 +1023,7 @@ html{scrollbar-gutter:stable}
 <input type="file" id="txtFile" accept=".txt,text/plain" hidden>
 
 <script>
+(async () => {
 // ===== Helpers & Skill Templates =====
 const $ = id => document.getElementById(id);
 
@@ -987,18 +1070,49 @@ function writeAuto(){
     }
   });
 }
-function storeData(key, value){ scheduleAutoSave(); localStorage.setItem(key, value); }
+var dataInIDB = false, dataChain = Promise.resolve();
+function dataStore(mode, run){
+  return new Promise((ok, ng) => {
+    const open = indexedDB.open("cocArchiveData", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("kv");
+    open.onerror = () => ng(open.error);
+    open.onsuccess = () => {
+      const db = open.result, tx = db.transaction("kv", mode), req = run(tx.objectStore("kv"));
+      tx.oncomplete = () => { db.close(); ok(req.result); };
+      tx.onabort = tx.onerror = () => { db.close(); ng(tx.error); };
+    };
+  });
+}
+function storeData(key, value){
+  scheduleAutoSave();
+  if(key === STORAGE_KEY && dataInIDB){
+    dataChain = dataChain.then(() => dataStore("readwrite", st => st.put(value, "chars"))).catch(() => toast("保存に失敗しました。JSONを書き出してください"));
+    return;
+  }
+  try{ localStorage.setItem(key, value); }catch{ toast("保存に失敗しました。JSONを書き出してください"); }
+}
 function scheduleAutoSave(){
   if(!autoHandle) return;
   clearTimeout(autoTimer); autoTimer = setTimeout(writeAuto, 1000);
 }
+// 許可が下りていればボタンを消して保存を再開する（許可欄など別の経路で許可された場合も含む）
+async function refreshAuto(){
+  if(!autoHandle || autoState !== "paused") return;
+  let p = ""; try{ p = await autoHandle.queryPermission({mode:"readwrite"}); }catch{}
+  if(p === "granted" && autoState === "paused"){ setAutoState("on"); toast("自動保存を再開しました"); writeAuto(); }
+}
 autoResume.onclick = async () => {
   if(autoState === "lost") return $("autoPick").click();
-  try{
-    if(await autoHandle.requestPermission({mode:"readwrite"}) !== "granted") return;
-    setAutoState("on"); writeAuto();
-  }catch{ toast("再開できませんでした。設定で保存先を選び直してください"); }
+  autoResume.hidden = true;
+  let p = "";
+  try{ p = await autoHandle.requestPermission({mode:"readwrite"}); }catch{}
+  try{ if(p !== "granted") p = await autoHandle.queryPermission({mode:"readwrite"}); }catch{}
+  if(p === "granted"){ setAutoState("on"); toast("自動保存を再開しました"); writeAuto(); }
+  else{ setAutoState("paused"); toast("書き込みが許可されなかったため、自動保存は停止中です"); }
 };
+window.addEventListener("focus", refreshAuto);
+document.addEventListener("visibilitychange", refreshAuto);
+setInterval(refreshAuto, 2000);
 async function initAutoSave(){
   if(autoSupported){
     try{
@@ -1110,24 +1224,36 @@ const skillTemplate = [
   ["交渉技能","言いくるめ",5],["交渉技能","信用",15],["交渉技能","説得",15],["交渉技能","値切り",5],["交渉技能","母国語",105],
   ["知識技能","医学",5],["知識技能","オカルト",5],["知識技能","化学",1],["知識技能","クトゥルフ神話",0],["知識技能","芸術",5],["知識技能","経理",10],["知識技能","考古学",1],["知識技能","コンピューター",1],["知識技能","心理学",5],["知識技能","人類学",1],["知識技能","生物学",1],["知識技能","地質学",1],["知識技能","電子工学",1],["知識技能","天文学",1],["知識技能","博物学",10],["知識技能","物理学",1],["知識技能","法律",5],["知識技能","薬学",1],["知識技能","歴史",20]
 ];
-const NAME_EDIT = ["運転","芸術","母国語"];
+const skillTemplate7 = [["戦闘技能","回避:0 近接戦闘:25 投擲:20 射撃:0"],["探索技能","応急手当:30 鍵開け:1 手さばき:10 聞き耳:20 隠密:20 精神分析:1 追跡:10 登攀:20 図書館:20 目星:25 鑑定:5"],["行動技能","運転:20 機械修理:10 重機械操作:1 乗馬:5 水泳:20 芸術/製作:5 操縦:1 跳躍:20 電気修理:10 ナビゲート:10 変装:5"],["交渉技能","言いくるめ:5 信用:0 説得:10 母国語:0 威圧:15 魅惑:15 言語:1"],["知識技能","医学:1 オカルト:5 クトゥルフ神話:0 経理:5 考古学:1 コンピューター:5 科学:1 心理学:10 人類学:1 電子工学:1 自然:10 法律:5 歴史:5 サバイバル:10"]]
+  .flatMap(([c,list]) => list.split(" ").map(v => { const [n,b] = v.split(":"); return [c,n,+b]; }));
+const SPEC = {
+  "近接戦闘":[["斧",15],["格闘",25],["絞殺ひも",15],["チェーンソー",10],["刀剣",20],["フレイル",10],["むち",5],["槍",20]],
+  "射撃":[["火炎放射器",10],["拳銃",20],["サブマシンガン",15],["重火器",10],["マシンガン",15],["弓",15],["ライフル/ショットガン",25]],
+  "科学":["暗号学","化学","気象学","工学","植物学","数学","生物学","地質学","天文学","動物学","物理学","法医学","薬学"].map(n => [n,1])
+};
+const specFamily = name => String(name||"").match(/^(近接戦闘|射撃|科学)(?=$|[（(])/)?.[1];
+const specBase = name => { const f = specFamily(name); if(!f) return; const inner = String(name).slice(f.length).replace(/^[（(]|[）)]$/g,""); return SPEC[f].find(o => o[0] === inner)?.[1]; };
+const STORY_TITLES = ["容姿の描写","イデオロギー/信念","重要な人々","意味のある場所","秘蔵の品","特徴","負傷、傷跡","恐怖症、マニア"];
+const signed = v => +v > 0 ? "+" + (+v) : String(+v || 0);
+const tplOf = ed => ed === 7 ? skillTemplate7 : skillTemplate;
+const NAME_EDIT = ["運転","芸術","母国語","芸術/製作","言語","科学","サバイバル","近接戦闘","射撃","射撃(拳銃)","操縦"];
 const isNameEditable = s => !s.custom && NAME_EDIT.includes(s.tpl||s.name);
-const dynBase = (key,dex,edu,fallback) => key==="回避" ? dex*2 : key==="母国語" ? edu*5 : fallback;
-const blankSkills = (dex,edu=0) => skillTemplate.map(([category,name,base]) => ({category,name,base:dynBase(name,dex,edu,base),job:0,interest:0,growth:0,other:0,custom:false}));
+const dynBase = (key,dex,edu,fallback,ed=6) => key==="回避" ? (ed===7 ? Math.floor(dex/2) : dex*2) : key==="母国語" ? (ed===7 ? edu : edu*5) : fallback;
+const blankSkills = (dex,edu=0,ed=6) => tplOf(ed).map(([category,name,base]) => ({category,name,base:dynBase(name,dex,edu,base,ed),job:0,interest:0,growth:0,other:0,custom:false}));
 const arrowHtml = open => `<span class="btn ${open?"btn-arrow-bottom":"btn-arrow-right"}"></span>`;
 
-function makeBlank(name="",reading=""){
+function makeBlank(name="",reading="",edition=6){
   const now = Date.now();
   return {
     id:"c"+now+Math.random().toString(16).slice(2,6),
     groupId:"g"+now+Math.random().toString(16).slice(2,6),
     createdAt:now,updatedAt:now,
-    name,reading,job:"",age:"",gender:"",height:"",weight:"",birthplace:"",hair:"",eyes:"",skin:"",birthday:"",
+    edition,name,reading,job:"",age:"",gender:"",height:"",weight:"",birthplace:"",hair:"",eyes:"",skin:"",birthday:"",
     image:"",color:"#343a40",
     itemTabs:{memo:defaultMemo()},arcana:[],
     stats:{STR:0,CON:0,POW:0,DEX:0,APP:0,SIZ:0,INT:0,EDU:0},
     derived:{HP:0,MP:0,SAN:0,SANmax:0,IDE:0,LUK:0,KNOW:0,DB:""},
-    skills:blankSkills(0),
+    skills:blankSkills(0,0,edition),
     jobBudget:0,jobCalcMode:"EDU20",jobMod:0,interestBudget:0,interestMod:0,
     derivedMod:{HP:0,MP:0,SAN:0,IDE:0,LUK:0,KNOW:0},
     showChangedSkillsOnly:false,weapons:[],items:[],scenarios:[],
@@ -1143,11 +1269,21 @@ function makeBlank(name="",reading=""){
 // ===== KP / PL List Helpers =====
 const SETTINGS_KEY = "cocArchiveSettingsV1";
 const DEFAULT_PALETTE = ["ーーーーーーーーーー",...["STR","CON","POW","DEX","APP","SIZ","INT","EDU"].map(k => `CCB<={${k}}*5 【${k}倍数】`),"ーーーーーーーーーー",":HP+",":HP-",":MP+",":MP-",":SAN+",":SAN-","CCB<=","RESB(-)","choice[,,]"].join("\n");
-const DEFAULT_FIXED_TABS = [{id:"secret",title:"HO",type:"items"},{id:"memo",title:"メモ",type:"items"},{id:"setting",title:"キャラ設定",type:"text"},{id:"past",title:"過去",type:"text"}];
+const DEFAULT_FIXED_TABS = [{id:"secret",title:"HO",type:"items"},{id:"memo",title:"メモ",type:"items"}];
+const OLD_PALETTE7 = DEFAULT_PALETTE.replace(/\*5 /g," ").replace(/倍数/g,"ロール").replace(/CCB/g,"CC");
+const SHORT_PALETTE7 = ["STR","CON","POW","DEX","APP","SIZ","INT","EDU"].map(k => `CC<={${k}}　【${k}】`).join("\n");
+const DEFAULT_PALETTE7 = ["ーーーーーーーーーー",SHORT_PALETTE7,"ーーーーーーーーーー",":HP+",":HP-",":MP+",":MP-",":SAN+",":SAN-","CC<=","choice[,,]"].join("\n");
+const SCN_FIELDS = [["kp","KP","KP："],["ho","HO","HO："],["date","通過年・通過日","通過日："],["pl","PL","PL："],["end","END","END："],["growth","成長","成長：、【成長】"],["aftermath","後遺症","後遺症：、【後遺症】"],["indefinite","不定","不定：、【不定】"]];
+const OLD_LABELS = {kp:"KP",ho:"HO",date:"通過日",pl:"他PL",end:"END",growth:"成長",aftermath:"後遺症"};
+const cleanScnImport = v => Object.fromEntries(SCN_FIELDS.map(([k,,d]) => [k, {on:!!v?.[k]?.on, label:v?.[k]?.label == null || v[k].label === OLD_LABELS[k] || v[k].label === OLD_LABELS[k] + "：" && ["growth","aftermath","indefinite"].includes(k) ? d : String(v[k].label)}]));
 function cleanSettings(v){
   return {selfName:String(v?.selfName||"").trim(), allSkills:!!v?.allSkills,
     palette:typeof v?.palette === "string" ? v.palette : DEFAULT_PALETTE,
-    tabs:(Array.isArray(v?.tabs) ? v.tabs : DEFAULT_FIXED_TABS).map(t => ({id:String(t.id),title:String(t.title||"無題"),type:t.type==="items"?"items":"text"}))};
+    palette7:typeof v?.palette7 === "string" && v.palette7 !== OLD_PALETTE7 && v.palette7 !== SHORT_PALETTE7 ? v.palette7.split(/\r?\n/).filter(l => !/^CBRB?\(,?\)$/.test(l.trim())).join("\n") : DEFAULT_PALETTE7,
+    dice6:v?.dice6 === "CC" ? "CC" : "CCB", dice7:v?.dice7 === "CCB" ? "CCB" : "CC", luckDie:v?.luckDie !== false,
+    scnImport:cleanScnImport(v?.scnImport),
+    hoList:Array.isArray(v?.hoList) ? v.hoList.map(String) : [], v2:true,
+    tabs:(Array.isArray(v?.tabs) ? v.tabs.filter(t => v.v2 || !((t.id === "setting" && t.title === "キャラ設定") || (t.id === "past" && t.title === "過去"))) : DEFAULT_FIXED_TABS).map(t => ({id:String(t.id),title:String(t.title||"無題"),type:t.type==="items"?"items":"text",label:String(t.label||"")}))};
 }
 let settings;
 try{ settings = cleanSettings(JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null")); }catch{ settings = cleanSettings(null); }
@@ -1243,6 +1379,17 @@ function parsePlList(pl, selfHo=""){
 function normalizeScenarioMembers(s){
   if(!Array.isArray(s.kpList)) s.kpList = parseKpList(s.kp);
   if(!Array.isArray(s.plList)) s.plList = parsePlList(s.pl, s.ho);
+  const split = String(s.ho||"").match(/^(.*?)「(.*)」\s*$/);
+  if(split){ s.ho = split[1].trim(); s.hoText ||= split[2]; }
+  const me = settings.selfName, ho = String(s.ho||"").trim();
+  const own = /^\d/.test(ho) ? "HO" + ho : ho;
+  s.plList.forEach(p => {
+    if(!p || p.manual) return;
+    if(me && p.name === me){
+      if(own && p.ho === own) p.auto = true;
+      if(!p.ho || p.auto){ p.ho = own; p.auto = !!own; }
+    }else if(p.auto){ p.ho = ""; p.auto = false; }
+  });
   s.kp = s.kpList.map(v => String(v||"").trim()).filter(Boolean).join("、");
   s.pl = s.plList.map(p => {
     const h = String(p?.ho||"").trim(), n = String(p?.name||"").trim();
@@ -1309,7 +1456,12 @@ let filterState = {gender:"", tag:"", month:"", query:""};
 let listFilterState = {gender:"", tag:"", month:"", query:""};
 
 // ===== Storage & Theme =====
-let chars = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [makeBlank("新しい探索者")];
+let storedChars = null, loadFailed = false;
+try{ storedChars = await dataStore("readonly", st => st.get("chars")); dataInIDB = true; }catch{ loadFailed = "indexedDB" in window; }
+const rawChars = storedChars || localStorage.getItem(STORAGE_KEY);
+let chars = JSON.parse(rawChars || "null") || [makeBlank("新しい探索者")];
+if(dataInIDB && !storedChars && rawChars){ storeData(STORAGE_KEY, rawChars); }
+navigator.storage?.persist?.().catch(() => {});
 let current = chars[0].id, activeTab = "scenarios", pendingTxtChar = null, pendingJsonList = null, pageMode = "sheet", pendingJsonMeta = null;
 
 function buildArchivePayload(){
@@ -1347,9 +1499,11 @@ function applyThemeColor(hex){
   root.style.setProperty("--accent-hover",`rgba(${r},${g},${b},0.14)`);
   root.style.setProperty("--gold",brassOf(hex));
 }
-function calcDB(str, siz){
+const buildOf = sum => sum < 65 ? -2 : sum < 85 ? -1 : sum < 125 ? 0 : sum < 165 ? 1 : sum < 205 ? 2 : 3 + Math.floor((sum-205)/80);
+function calcDB(str, siz, ed){
   const sum = (+str||0) + (+siz||0);
   if(sum < 2) return "";
+  if(ed === 7){ const b = buildOf(sum); return b < 1 ? String(b) : b === 1 ? "+1D4" : `+${b-1}D6`; }
   if(sum <= 12) return "-1D6";
   if(sum <= 16) return "-1D4";
   if(sum <= 24) return "0";
@@ -1358,11 +1512,17 @@ function calcDB(str, siz){
 }
 function calcJobBudget(x){
   const st = x.stats || {}, edu = +st.EDU || 0, mode = x.jobCalcMode || "EDU20";
+  if(x.edition === 7) return mode !== "EDU20" && mode in st ? (+st[mode]||0)*2 + edu*2 : edu * 4;
   return mode !== "EDU20" && mode in st ? (+st[mode]||0)*10 + edu*10 : edu * 20;
 }
-const calcInterestBudget = x => (+x.stats?.INT || 0) * 10;
+const calcInterestBudget = x => (+x.stats?.INT || 0) * (x.edition === 7 ? 2 : 10);
 function calcDerivedBase(x, k){
   const st = x.stats || {};
+  if(x.edition === 7){
+    const {STR=0,DEX=0,SIZ=0,CON=0,POW=0,INT=0,EDU=0} = st;
+    const mov = (DEX < SIZ && STR < SIZ ? 7 : DEX > SIZ && STR > SIZ ? 9 : 8);
+    return {HP:Math.floor((+CON + +SIZ)/10), MP:Math.floor(POW/5), SAN:+POW, IDE:+INT, LUK:+x.derived?.LUK||0, KNOW:+EDU, MOV:mov, BLD:buildOf(+STR + +SIZ)}[k] ?? 0;
+  }
   return {HP:Math.ceil(((+st.CON||0)+(+st.SIZ||0))/2),MP:+st.POW||0,SAN:(+st.POW||0)*5,IDE:(+st.INT||0)*5,LUK:(+st.POW||0)*5,KNOW:(+st.EDU||0)*5}[k] || 0;
 }
 const skillTotal = s => ["base","job","interest","growth","other"].reduce((n,k)=>n+(+s[k]||0),0);
@@ -1379,7 +1539,11 @@ function syncSanMax(x){
 function syncDerivedFromStats(x){
   x.derived ||= {};
   x.derivedMod ||= {HP:0,MP:0,SAN:0,IDE:0,LUK:0,KNOW:0};
-  ["HP","MP","IDE","LUK","KNOW"].forEach(k => { x.derived[k] = calcDerivedBase(x,k) + (+x.derivedMod[k]||0); });
+  ["HP","MP","IDE","LUK","KNOW"].filter(k => !(k === "LUK" && x.edition === 7)).forEach(k => { x.derived[k] = calcDerivedBase(x,k) + (+x.derivedMod[k]||0); });
+  if(x.edition === 7){
+    ["MOV","BLD"].forEach(k => { x.derived[k] = calcDerivedBase(x,k); });
+    x.derived.DB = calcDB(x.stats.STR, x.stats.SIZ, 7);
+  }
   syncSanMax(x);
 }
 function collapseAllToggles(x){
@@ -1402,7 +1566,7 @@ function normalizeChar(x, idx=0){
   x.jobMod = Number.isFinite(+x.jobMod) ? +x.jobMod : 0;
   x.interestMod = Number.isFinite(+x.interestMod) ? +x.interestMod : 0;
   x.derivedMod ||= {HP:0,MP:0,SAN:0,IDE:0,LUK:0,KNOW:0};
-  ["HP","MP","SAN","IDE","LUK","KNOW"].forEach(k => { x.derivedMod[k] = Number.isFinite(+x.derivedMod[k]) ? +x.derivedMod[k] : 0; });
+  ["HP","MP","SAN","IDE","LUK","KNOW","MOV","BLD"].forEach(k => { x.derivedMod[k] = Number.isFinite(+x.derivedMod[k]) ? +x.derivedMod[k] : 0; });
   x.showChangedSkillsOnly = !!x.showChangedSkillsOnly;
   x.collapsed ||= {skills:false,weapons:false,items:false,skillCats:{}};
   x.collapsed.items = !!x.collapsed.items;
@@ -1412,20 +1576,33 @@ function normalizeChar(x, idx=0){
   if(!Array.isArray(x.tabs) || !x.tabs.length) x.tabs = makeTabs();
   x.tabs = x.tabs.filter(tab => tab.type !== "scenarios" || tab.id === "scenarios");
   if(Array.isArray(x.skills)){
-    const tplMap = new Map(skillTemplate.map(([,n,b]) => [n,b]));
+    x.edition = x.edition === 7 ? 7 : 6;
+    const tplMap = new Map(tplOf(x.edition).map(([,n,b]) => [n,b]));
     const dex = +x.stats?.DEX || 0, edu = +x.stats?.EDU || 0;
     x.skills = x.skills.map(s => {
       let custom = !!s.custom, tpl = s.tpl;
       if(!tpl && custom){
         const m = String(s.name).match(/^(運転|芸術|母国語)[（(].*[）)]$/);
-        if(m && dynBase(m[1],dex,edu,tplMap.get(m[1])) === (+s.base||0)){ tpl = m[1]; custom = false; }
+        if(m && dynBase(m[1],dex,edu,tplMap.get(m[1]),x.edition) === (+s.base||0)){ tpl = m[1]; custom = false; }
       }
       const key = tpl || s.name;
-      const base = custom ? (+s.base||0) : dynBase(key,dex,edu,(tplMap.has(key) ? tplMap.get(key) : (+s.base||0)));
-      const o = {...s, base, custom};
+      const base = custom ? (+s.base||0) : dynBase(key,dex,edu,(tplMap.has(key) ? tplMap.get(key) : (+s.base||0)), x.edition);
+      const o = {...s, base:(x.edition === 7 && !custom ? specBase(s.name) ?? base : base), custom};
       if(tpl && !custom) o.tpl = tpl; else delete o.tpl;
       return o;
     });
+  }
+  if(x.edition === 7){
+    x.itemTabs ||= {};
+    const story = x.itemTabs.backstory ||= [];
+    STORY_TITLES.forEach((title,i) => { if(!story.some(m => m.title === title)) story.splice(i,0,{title,content:"",collapsed:true}); });
+    if(!x.storyPlaced || !x.tabs.some(t => t.id === "backstory")){
+      x.tabs = x.tabs.filter(t => t.id !== "backstory");
+      const at = x.tabs.findIndex(t => t.id === "secret");
+      x.tabs.splice(at < 0 ? 1 : at + 1, 0, {id:"backstory",title:"バックストーリー",type:"items"});
+      x.storyPlaced = true;
+    }
+    if(x.stats && x.derived) x.derived.HP = calcDerivedBase(x,"HP") + (+x.derivedMod.HP||0);
   }
   x.itemTabs ||= {};
   const oldSecret = Array.isArray(x.secretSections) ? x.secretSections : (x.secret ? [{title:"HO",content:String(x.secret)}] : []);
@@ -1437,8 +1614,6 @@ function normalizeChar(x, idx=0){
   if(!Array.isArray(x.arcana)) x.arcana = [];
   (x.scenarios||[]).forEach(sc => {
     if(typeof sc.collapsed !== "boolean") sc.collapsed = false;
-    if(sc.indefinite) sc.aftermath = [sc.aftermath, sc.indefinite].filter(Boolean).join("\n\n");
-    delete sc.indefinite;
     [["spells","呪文"],["artifacts","AF"],["grimoires","魔導書"]].forEach(([k,l]) => {
       if(String(sc[k]||"").trim()) x.arcana.push({name:`${l}（${sc.name||"シナリオ"}）`,content:String(sc[k])});
       delete sc[k];
@@ -1870,9 +2045,15 @@ function renderSettingsPage(){
   initFavicon();
   $("setSelfName").value = settings.selfName;
   $("setSkillMode").value = settings.allSkills ? "all" : "changed";
+  $("setDice6").value = settings.dice6; $("setDice7").value = settings.dice7; $("setLuckDie").checked = settings.luckDie;
   $("setPalette").value = settings.palette;
-  $("setTabs").innerHTML = settings.tabs.map((t,i) => `<div class="set-tab"><input data-st="${i}" data-k="title" value="${esc(t.title)}" aria-label="タブ名"><select data-st="${i}" data-k="type" aria-label="形式"><option value="text" ${t.type==="text"?"selected":""}>テキスト</option><option value="items" ${t.type==="items"?"selected":""}>項目タブ</option></select><button type="button" data-stdel="${i}" class="danger">削除</button></div>`).join("");
-  document.querySelectorAll("[data-st]").forEach(el => el.onchange = () => { settings.tabs[+el.dataset.st][el.dataset.k] = el.value.trim() || "無題"; saveSettings(); });
+  $("setPalette7").value = settings.palette7;
+  $("setScn").innerHTML = SCN_FIELDS.map(([k,l]) => `<div class="set-scn"><label class="check"><input type="checkbox" data-scnon="${k}" ${settings.scnImport[k].on?"checked":""}>${l}</label><input data-scnlabel="${k}" value="${esc(settings.scnImport[k].label)}" aria-label="${l}の書き方"></div>`).join("");
+  document.querySelectorAll("[data-scnon]").forEach(el => el.onchange = () => { settings.scnImport[el.dataset.scnon].on = el.checked; saveSettings(); });
+  document.querySelectorAll("[data-scnlabel]").forEach(el => el.onchange = () => { settings.scnImport[el.dataset.scnlabel].label = el.value.trim(); saveSettings(); });
+  $("setScnReset").onclick = () => { settings.scnImport = cleanScnImport(); saveSettings(); renderSettingsPage(); };
+  $("setTabs").innerHTML = settings.tabs.map((t,i) => `<div class="set-tab"><input data-st="${i}" data-k="title" value="${esc(t.title)}" aria-label="タブ名"><select data-st="${i}" data-k="type" aria-label="形式"><option value="text" ${t.type==="text"?"selected":""}>テキスト</option><option value="items" ${t.type==="items"?"selected":""}>項目タブ</option></select><input data-st="${i}" data-k="label" value="${esc(t.label||"")}" aria-label="書き方"><button type="button" data-stdel="${i}" class="danger">削除</button></div>`).join("");
+  document.querySelectorAll("[data-st]").forEach(el => el.onchange = () => { settings.tabs[+el.dataset.st][el.dataset.k] = el.value.trim() || (el.dataset.k === "label" ? "" : "無題"); saveSettings(); });
   document.querySelectorAll("[data-stdel]").forEach(b => b.onclick = () => { settings.tabs.splice(+b.dataset.stdel,1); saveSettings(); renderSettingsPage(); });
 }
 $("openSettingsPage").onclick = () => {
@@ -1896,7 +2077,10 @@ $("setSelfName").onchange = e => {
 };
 $("setSkillMode").onchange = e => { settings.allSkills = e.target.value === "all"; saveSettings(); };
 $("setPalette").onchange = e => { settings.palette = e.target.value; saveSettings(); };
-$("setPaletteReset").onclick = () => { settings.palette = DEFAULT_PALETTE; saveSettings(); renderSettingsPage(); };
+$("setPalette7").onchange = e => { settings.palette7 = e.target.value; saveSettings(); };
+["6","7"].forEach(n => $("setDice"+n).onchange = e => { settings["dice"+n] = e.target.value; saveSettings(); });
+$("setLuckDie").onchange = e => { settings.luckDie = e.target.checked; saveSettings(); };
+$("setPaletteReset").onclick = () => { settings.palette = DEFAULT_PALETTE; settings.palette7 = DEFAULT_PALETTE7; saveSettings(); renderSettingsPage(); };
 $("setTabAdd").onclick = () => { settings.tabs.push({id:"fx_"+Date.now(),title:"新しいタブ",type:"text"}); saveSettings(); renderSettingsPage(); };
 $("setTabApply").onclick = () => {
   chars.forEach(ch => settings.tabs.forEach(t => { if(!ch.tabs.some(o => o.id === t.id || o.title === t.title)) ch.tabs.push(makeTab(t)); }));
@@ -2082,6 +2266,67 @@ function balanceAdjInputs(){
   });
 }
 
+function openChoice(anchor, {items, onPick, onRemove, footer=""}){
+  document.querySelector(".choice-pop")?.remove(); closeNamePicker();
+  const pop = document.createElement("div"); pop.className = "name-picker choice-pop";
+  pop.innerHTML = `<div class="name-picker-list">${items.map((it,i) => `<div class="choice-row"><button type="button" data-i="${i}">${esc(it.label)}</button>${it.removable?`<button type="button" class="choice-x" data-x="${i}" aria-label="候補から削除">×</button>`:""}</div>`).join("")}</div><div class="choice-free"><input placeholder="自由記入" aria-label="自由記入"><button type="button" data-ok>決定</button></div>${footer}`;
+  document.body.appendChild(pop);
+  const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - w - 8)) + "px";
+  pop.style.top = Math.max(8, r.bottom + h + 4 <= window.innerHeight ? r.bottom + 4 : r.top - h - 4) + "px";
+  const free = pop.querySelector(".choice-free input");
+  const close = () => { pop.remove(); document.removeEventListener("pointerdown", outside, true); window.removeEventListener("scroll", onScroll, true); };
+  const outside = e => { if(!pop.contains(e.target)) close(); };
+  const place = () => { const q = anchor.getBoundingClientRect(); pop.style.top = Math.max(8, q.bottom + h + 4 <= window.innerHeight ? q.bottom + 4 : q.top - h - 4) + "px"; };
+  const onScroll = e => { if(!anchor.isConnected) close(); else if(!pop.contains(e.target)) place(); };
+  document.addEventListener("pointerdown", outside, true); window.addEventListener("scroll", onScroll, true);
+  const pick = (value, isFree) => { const extra = !!pop.querySelector("[data-extra]")?.checked; close(); onPick(value, isFree, extra); };
+  pop.onclick = e => {
+    const b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.x !== undefined){ onRemove(items[+b.dataset.x]); b.parentElement.remove(); }
+    else if(b.dataset.ok !== undefined) pick(free.value.trim(), true);
+    else pick(items[+b.dataset.i], false);
+  };
+  free.onkeydown = e => { if(e.key === "Enter" && !e.isComposing) pick(free.value.trim(), true); if(e.key === "Escape") close(); };
+}
+function openSpecPicker(x, i, anchor){
+  const sk = x.skills[i], fam = specFamily(sk.name), def = {"近接戦闘":25,"射撃":0,"科学":1}[fam];
+  openChoice(anchor, {
+    items:[...SPEC[fam].map(([n,b]) => ({label:`${n}（${b}）`, sub:n, base:b})), {label:`無記入（${def}）`, sub:"", base:def}],
+    footer:'<label class="choice-extra"><input type="checkbox" data-extra>別の技能として追加</label>',
+    onPick:(v, isFree, extra) => {
+      const sub = isFree ? v : v.sub;
+      const next = {name:sub ? `${fam}(${sub})` : fam, tpl:fam, base:isFree ? def : v.base, custom:false};
+      if(extra) x.skills.splice(i+1, 0, {category:sk.category, ...next, job:0, interest:0, growth:0, other:0});
+      else Object.assign(sk, next);
+      save(x); render();
+    }
+  });
+}
+function openHoPicker(input){
+  const set = v => { input.value = v; input.dispatchEvent(new Event("change")); };
+  openChoice(input, {
+    items:[...["HO1","HO2","HO3","HO4"].map(v => ({label:v, value:v})), ...settings.hoList.map(v => ({label:v, value:v, removable:true})), {label:"無記入", value:""}],
+    onRemove:it => { settings.hoList = settings.hoList.filter(v => v !== it.value); saveSettings(); },
+    onPick:(v, isFree) => {
+      if(!isFree) return set(v.value);
+      if(v && !/^HO[1-4]$/.test(v) && !settings.hoList.includes(v)){ settings.hoList.push(v); saveSettings(); }
+      set(v);
+    }
+  });
+}
+function addPickToggle(input, open){
+  if(!input || input.parentElement.classList.contains("pick-wrap")) return;
+  const wrap = document.createElement("span"); wrap.className = "pick-wrap";
+  const b = document.createElement("button"); b.type = "button"; b.className = "pick-btn"; b.textContent = "▾"; b.setAttribute("aria-label","選択");
+  input.replaceWith(wrap); wrap.append(input, b);
+  input.readOnly = true; b.onclick = () => open(input); if(open === openHoPicker) input.onclick = () => open(input);
+}
+function applyDice(text, ed){
+  return (ed === 7 ? settings.dice7 : settings.dice6) === "CC"
+    ? text.replace(/CCB/g,"CC").replace(/CBRB/g,"CBR").replace(/1d100<=/g,"CC<=")
+    : text.replace(/\bCC(?=<=)/g,"CCB").replace(/\bCBR(?=\()/g,"CBRB").replace(/1d100<=/g, ed === 7 ? "CCB<=" : "1d100<=");
+}
 function buildCcfoliaPiece(x){
   const stats = x.stats || {}, derived = x.derived || {};
   const hp = Number.isFinite(+derived.HP) ? +derived.HP : 0;
@@ -2089,8 +2334,7 @@ function buildCcfoliaPiece(x){
   const san = Number.isFinite(+derived.SAN) ? +derived.SAN : 0;
   const requiredMatchers = [
     n => n === "目星", n => n === "聞き耳", n => n === "図書館", n => n === "回避",
-    n => n === "こぶし" || n.startsWith("こぶし（") || n.startsWith("こぶし(")
-  ];
+      ];
   const cats = [...new Set((x.skills || []).map(s => s.category || "その他"))];
   const skillEntries = cats.flatMap(g => (x.skills || []).filter(s => (s.category || "その他") === g)).map((s, idx) => ({
     name: String(s.name || ""),
@@ -2103,12 +2347,12 @@ function buildCcfoliaPiece(x){
   requiredMatchers.forEach((_, r) => {
     const match = skillEntries.find(e => e.reqIdx === r && !usedIdx.has(e.idx));
     if(match){ picked.push(match); usedIdx.add(match.idx); }
-    else picked.push({name:["目星","聞き耳","図書館","回避","こぶし（パンチ）"][r], total:0});
+    else picked.push({name:["目星","聞き耳","図書館","回避"][r], total:0});
   });
   skillEntries.forEach(e => { if(e.allocated && e.total > 0 && !usedIdx.has(e.idx)){ picked.push(e); usedIdx.add(e.idx); } });
   if(settings.allSkills) skillEntries.forEach(e => { if(!usedIdx.has(e.idx)) picked.push(e); });
   const skillLines = picked.map(e => `CCB<=${e.total} 【${e.name.replace(/\(/g,"（").replace(/\)/g,"）")}】`);
-  const dbRaw = String(derived.DB || "").trim();
+  const dbRaw = String(derived.DB || "").trim().replace(/^0$/,"");
   const dbSuffix = dbRaw ? (dbRaw.startsWith("+") || dbRaw.startsWith("-") ? dbRaw : "+" + dbRaw) : "";
   const dmgLines = [
     ...["1d3","1d4","1d6"].map(d => `${d}${dbSuffix} 【ダメージ判定】`),
@@ -2117,21 +2361,26 @@ function buildCcfoliaPiece(x){
   const lines = [
     `1d100<={SAN} 【正気度ロール】`,
     `CCB<=${+derived.IDE||0} 【アイデア】`,
-    `CCB<=${+derived.LUK||0} 【幸運】`,
+    x.edition === 7 && settings.luckDie ? "CCB<={幸運} 【幸運】" : `CCB<=${+derived.LUK||0} 【幸運】`,
     `CCB<=${+derived.KNOW||0} 【知識】`,
     ...skillLines,
-    ...(dmgLines.length ? ["ーーーーーーーーーー", ...dmgLines] : []),
-    ...(settings.palette.trim() ? settings.palette.replace(/\s+$/,"").split(/\r?\n/) : [])
+    ...(dmgLines.length ? ["ーーーーーーーーーー"] : []),
+    ...dmgLines,
+    ...((x.edition===7 ? settings.palette7 : settings.palette).trim() ? (x.edition===7 ? settings.palette7 : settings.palette).replace(/\s+$/,"").split(/\r?\n/) : [])
   ];
+  if(x.edition === 7 && settings.luckDie){
+    const at = lines.indexOf(":SAN-");
+    lines.splice(at < 0 ? lines.length : at + 1, 0, ":幸運+", ":幸運-");
+  }
   return JSON.stringify({
     kind:"character",
     data:{
       name: x.reading ? `${x.name || "名称未設定"} (${x.reading})` : (x.name || "名称未設定"),
       initiative: +stats.DEX || 0,
       externalUrl: String(x.iacharaUrl || "").trim(),
-      commands: lines.join("\n") + "\n",
-      status: [{label:"HP",value:hp,max:hp},{label:"MP",value:mp,max:mp},{label:"SAN",value:san,max:san}],
-      params: ["STR","CON","POW","DEX","APP","SIZ","INT","EDU"].map(k => ({label:k,value:String(+stats[k]||0)})),
+      commands: applyDice(lines.join("\n"), x.edition) + "\n",
+      status: [{label:"HP",value:hp,max:hp},{label:"MP",value:mp,max:mp},{label:"SAN",value:san,max:san}, ...(x.edition===7 && settings.luckDie ? [{label:"幸運",value:+derived.LUK||0,max:+derived.LUK||0}] : [])],
+      params: ["STR","CON","POW","DEX","APP","SIZ","INT","EDU"].map(k => ({label:k,value:String(+stats[k]||0)})).concat(x.edition===7 ? ["BLD","MOV"].map(k => ({label:k,value:k==="BLD" ? signed(derived[k]) : String(+derived[k]||0)})) : []),
       color: x.color || "#343a40"
     }
   });
@@ -2157,6 +2406,7 @@ function render(){
   pimg.hidden = !pv; $("portraitEmpty").hidden = !!pv;
   if(pv){ if(pimg.getAttribute("src") !== pv) pimg.src = pv; } else if(pimg.hasAttribute("src")) pimg.removeAttribute("src");
   applyThemeColor(x.color||"#343a40");
+  document.querySelector("#sheetView h1").textContent = `キャラクターシート：${x.edition}版`;
   $("portraitBox").style.setProperty("--portrait-bg", x.color||"#343a40");
   $("imageUrl").value = pv;
 
@@ -2166,15 +2416,17 @@ function render(){
       : k==="color"
       ? `<div class="inline" style="grid-template-columns:96px 1fr"><label style="white-space:nowrap">${l}</label><div class="row" style="flex-wrap:nowrap;gap:6px"><input id="colorInput" type="text" value="${esc(x.color||"#343a40")}" placeholder="#RRGGBB" maxlength="7"><button type="button" id="colorSwatch" class="color-btn" title="クリックでカラーコードをコピー" aria-label="カラーコードをコピー" style="background:${esc(x.color||"#343a40")}"></button></div></div>`
       : `<div class="inline"><label>${l}</label><input data-profile="${k}" value="${esc(x[k]||"")}"></div>`).join("");
-  $("stats").innerHTML = Object.entries(x.stats).map(([k,v]) => `<div class="stat"><label>${k}</label><input type="number" data-stat="${k}" value="${v}"></div>`).join("");
+  $("stats").innerHTML = Object.entries(x.stats).map(([k,v]) => `<div class="stat"><label>${k}</label><input type="number" data-stat="${k}" value="${v}">${x.edition===7?`<small class="half">${Math.floor(v/2)} / ${Math.floor(v/5)}</small>`:""}</div>`).join("");
   const mkPill = ([l,k]) => {
     if(k==="SANBOX") return `<div class="pill san-pill"><span>SAN</span><input type="number" data-derived="SAN" value="${esc(x.derived.SAN??0)}" title="手動で入力" aria-label="SAN"><span class="san-sep">/</span><input data-derived="SANmax" value="${esc(x.derived.SANmax??"")}" readonly title="99 − クトゥルフ神話 で自動計算" aria-label="SAN上限"><span class="san-div"></span><span class="san-indef" title="現在SANの4/5。一度の減少でこの値以下になると不定の狂気">不定領域</span><b id="indefVal" class="san-indef" title="現在SANの4/5。一度の減少でこの値以下になると不定の狂気" style="width:56px;text-align:center">${indefArea(x.derived.SAN)}</b></div>`;
     if(k==="DB") return `<div class="pill">${l}<input data-derived="DB" value="${esc(x.derived.DB??"")}"><button type="button" id="dbAutoBtn" class="mini-calc" title="STR+SIZからDBを自動計算">自動計算</button></div>`;
+    if(k==="LUK" && x.edition===7) return `<div class="pill">${l}<input type="number" data-derived="LUK" value="${esc(x.derived.LUK??0)}"><span class="adj-wrap">補正<input type="number" data-dmod="LUK" value="${+x.derivedMod?.LUK||0}"></span></div>`;
+    if((k==="MOV"||k==="BLD") && x.edition===7) return `<div class="pill">${l}<input data-derived="${k}" value="${esc(k==="BLD"?signed(x.derived.BLD):x.derived.MOV??0)}"><button type="button" class="mini-calc" data-auto="${k}">自動計算</button></div>`;
     return `<div class="pill">${l}<input data-derived="${k}" value="${esc(x.derived[k]??"")}" readonly title="基本値 + 補正値 で自動計算"><span class="adj-wrap">補正<input type="number" data-dmod="${k}" value="${+x.derivedMod?.[k]||0}"></span></div>`;
   };
   $("derived").innerHTML =
     `<div class="derived-row">${[["HP","HP"],["MP","MP"],["SAN","SANBOX"],["DB","DB"]].map(mkPill).join("")}</div>` +
-    `<div class="derived-row">${[["アイデア","IDE"],["幸運","LUK"],["知識","KNOW"]].map(mkPill).join("")}</div>`;
+    `<div class="derived-row">${[["アイデア","IDE"],["幸運","LUK"],["知識","KNOW"],...(x.edition===7?[["MOV","MOV"],["ビルド","BLD"]]:[])].map(mkPill).join("")}</div>`;
 
   document.querySelectorAll("[data-profile]").forEach(el => el.onchange = () => { x[el.dataset.profile]=el.value; save(x); if(el.dataset.profile==="name"||el.dataset.profile==="iacharaUrl") render(); });
   document.querySelectorAll("[data-stat]").forEach(el => el.onchange = () => {
@@ -2195,19 +2447,25 @@ function render(){
   document.querySelectorAll("[data-derived]").forEach(el => el.onchange = () => {
     const k = el.dataset.derived;
     if(k === "DB"){ x.derived.DB = el.value; fitDbInput(el); save(x); }
+    else if(k === "LUK"){ x.derived.LUK = +el.value || 0; save(x); }
+    else if(k === "MOV" || k === "BLD"){ x.derived[k] = parseInt(el.value,10) || 0; if(k === "BLD") el.value = signed(x.derived[k]); save(x); }
     else if(k === "SAN"){ x.derived.SAN = +el.value || 0; save(x); $("indefVal").textContent = indefArea(x.derived.SAN); }
+  });
+  document.querySelectorAll("[data-auto]").forEach(b => b.onclick = () => {
+    const k = b.dataset.auto; x.derived[k] = calcDerivedBase(x,k); save(x);
+    document.querySelector(`[data-derived="${k}"]`).value = k === "BLD" ? signed(x.derived[k]) : x.derived[k];
   });
   const dbBtn = $("dbAutoBtn");
   if(dbBtn) dbBtn.onclick = () => {
-    const v = calcDB(x.stats.STR, x.stats.SIZ);
+    const v = calcDB(x.stats.STR, x.stats.SIZ, x.edition);
     x.derived.DB = v; save(x);
     const dbEl = document.querySelector('[data-derived="DB"]'); if(dbEl){ dbEl.value = v; fitDbInput(dbEl); }
     toast(`DBを自動計算しました：${v || "—"}`);
   };
   document.querySelectorAll("[data-dmod]").forEach(el => el.onchange = () => {
-    const k = el.dataset.dmod;
+    const k = el.dataset.dmod, prev = +x.derivedMod[k] || 0;
     x.derivedMod[k] = +el.value || 0;
-    x.derived[k] = calcDerivedBase(x, k) + x.derivedMod[k];
+    x.derived[k] = k === "LUK" && x.edition === 7 ? (+x.derived.LUK||0) - prev + x.derivedMod[k] : calcDerivedBase(x, k) + x.derivedMod[k];
     save(x);
     const valEl = document.querySelector(`[data-derived="${k}"]`); if(valEl) valEl.value = x.derived[k];
   });
@@ -2241,14 +2499,18 @@ function renderFixedSections(){
     if(catClosed) return catRow;
     const filtered = x.skills.map((s,i)=>({s,i})).filter(o => (o.s.category||"その他")===g && (!x.showChangedSkillsOnly || ["job","interest","growth","other"].some(k => (+o.s[k]||0)!==0)));
     if(x.showChangedSkillsOnly && !filtered.length) return "";
-    return catRow + filtered.map(({s,i}) => `<tr>
-      <td class="name"><input data-sk="${i}" data-k="name" value="${esc(s.name)}" ${(s.custom||isNameEditable(s))?"":"readonly"}></td>
+    return catRow + filtered.map(skillRow).join("");
+  }).join("");
+  function skillRow({s,i,fixed}){ return `<tr>
+      <td class="name"><input data-sk="${i}" data-k="name" value="${esc(s.name)}" ${x.edition===7&&specFamily(s.name)?`readonly data-spec="${i}" style="cursor:pointer" title="クリックして内容を選択"`:(s.custom||isNameEditable(s))?"":"readonly"}></td>
       <td class="col-base"><input type="number" data-sk="${i}" data-k="base" value="${+s.base||0}" ${s.custom?"":"readonly"}></td>
       ${["job","interest","growth","other"].map(k=>`<td class="col-pt"><input type="number" data-sk="${i}" data-k="${k}" value="${+s[k]||0}"></td>`).join("")}
-      <td class="total">${skillTotal(s)}</td>
-      <td><button data-sdel="${i}" class="ghost">×</button></td>
-    </tr>`).join("");
-  }).join("");
+      <td class="total">${skillTotal(s)}${x.edition===7?`<small class="half">${Math.floor(skillTotal(s)/2)} / ${Math.floor(skillTotal(s)/5)}</small>`:""}</td>
+      <td>${fixed?"":`<button data-sdel="${i}" class="ghost">×</button>`}</td>
+    </tr>`; }
+  // 7版の信用枠（交渉技能の行と同じデータを表示する）
+  const ci = x.edition === 7 ? x.skills.findIndex(s => s.name === "信用") : -1;
+  const creditRows = ci < 0 ? "" : `<tr><td class="category" colspan="8">信用</td></tr>` + skillRow({s:x.skills[ci],i:ci,fixed:true});
   const jMod = +x.jobMod || 0, jb = calcJobBudget(x) + jMod;
   const iMod = +x.interestMod || 0, ib = calcInterestBudget(x) + iMod;
   x.jobBudget = jb; x.interestBudget = ib;
@@ -2257,33 +2519,33 @@ function renderFixedSections(){
   $("fixedSections").innerHTML = `
     <section class="panel">
       <div class="panel-head ${skillOpen?"open":""}">
-        <button class="toggle-btn" id="toggleSkills">${arrowHtml(skillOpen)}<h2>技能ポイント</h2></button>
+        <button class="toggle-btn" id="toggleSkills">${arrowHtml(skillOpen)}<h2>技能</h2></button>
       </div>
       ${skillOpen ? `
         <div class="budget">
           <div class="budget-row">
             <label>職業P計算
               <select id="jobCalcMode" style="width:auto;min-width:136px">
-                ${["EDU20","STR","CON","POW","DEX","APP","SIZ","INT"].map(m=>`<option value="${m}" ${x.jobCalcMode===m?"selected":""}>${m==="EDU20"?"EDU*20":`${m}*10+EDU*10`}</option>`).join("")}
+                ${["EDU20","STR","CON","POW","DEX","APP","SIZ","INT"].map(m=>`<option value="${m}" ${x.jobCalcMode===m?"selected":""}>${x.edition===7 ? (m==="EDU20"?"EDU*4":`EDU*2+${m}*2`) : (m==="EDU20"?"EDU*20":`${m}*10+EDU*10`)}</option>`).join("")}
               </select>
             </label>
             <label>職業P現在値 <input id="jobBudget" type="number" value="${jb}" readonly title="計算結果 + 補正値 で自動計算"></label>
             <label>職業P補正 <input id="jobMod" type="number" value="${jMod}"></label>
           </div>
           <div class="budget-row">
-            <label>興味P計算 <input type="text" value="INT*10" readonly style="width:74px;color:var(--muted)"></label>
+            <label>興味P計算 <input type="text" value="INT*${x.edition===7?2:10}" readonly style="width:74px;color:var(--muted)"></label>
             <label>興味P現在値 <input id="interestBudget" type="number" value="${ib}" readonly title="INT*10 + 補正値 で自動計算"></label>
             <label>興味P補正 <input id="interestMod" type="number" value="${iMod}"></label>
           </div>
         </div>
-        <div class="hint">職業P：${jSum}/${jb}（残${jb-jSum}）｜興味P：${iSum}/${ib}（残${ib-iSum}）</div>
+        <div class="hint pt-line">${[["職業P",jSum,jb],["興味P",iSum,ib]].map(([l,u,m]) => `<span>${l}：${u}/${m}<span class="pt-bar${u>m?" over":""}" aria-hidden="true"><i style="width:${m>0?Math.min(100,u/m*100):0}%"></i></span>残${m-u}</span>`).join("")}</div>
         <div class="row" style="margin:10px 0">
           ${["戦闘技能","探索技能","行動技能","交渉技能","知識技能","その他"].map(g=>`<button data-addcat="${g}">＋ ${g}</button>`).join("")}
           <button id="toggleChangedSkills" class="${x.showChangedSkillsOnly?"primary":"ghost"}">${x.showChangedSkillsOnly?"全技能を表示":"取得技能表示"}</button>
           <button id="skillReset" class="ghost">初期技能に戻す</button>
           <button id="growthBtn" class="primary">成長</button>
         </div>
-        <div class="table-wrap"><table class="skill-table"><thead><tr><th>技能名</th><th class="col-base">初期</th><th>職業</th><th>興味</th><th>成長</th><th>他</th><th class="col-total">合計</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="table-wrap"><table class="skill-table"><thead><tr><th>技能名</th><th class="col-base">初期</th><th>職業</th><th>興味</th><th>成長</th><th>他</th><th class="col-total">合計</th><th>操作</th></tr></thead><tbody>${creditRows}${rows}</tbody></table></div>
       ` : ""}
     </section>
     <section class="panel">
@@ -2313,15 +2575,19 @@ function renderFixedSections(){
     <section class="panel arcana">
       <div class="panel-head ${x.collapsed.arcana?"":"open"}">
         <button class="toggle-btn" id="toggleArcana">${arrowHtml(!x.collapsed.arcana)}<h2>魔導書、呪文、アーティファクト</h2></button>
-        ${x.collapsed.arcana ? "" : '<button id="arcanaAdd" class="primary">＋ 追加</button>'}
+        ${x.collapsed.arcana ? "" : '<button id="arcanaAdd" class="primary">＋ 項目追加</button>'}
       </div>
-      ${x.collapsed.arcana ? "" : (x.arcana.map((a,i) => `<div class="subcard"><div class="subhead"><input data-arc="${i}" data-k="name" value="${esc(a.name)}" placeholder="名称" style="flex:1;min-width:0"><button data-arcdel="${i}" class="danger">削除</button></div><div class="subbody"><textarea data-arc="${i}" data-k="content" placeholder="内容">${esc(a.content)}</textarea></div></div>`).join("") || '<div class="empty">登録はありません</div>')}
+      ${x.collapsed.arcana ? "" : (x.arcana.map((a,i) => `<div class="subcard"><div class="subhead"><div class="row" style="flex:1;min-width:0;flex-wrap:nowrap;gap:0"><button class="toggle-btn" data-arctoggle="${i}" style="flex:none;padding:2px 4px">${arrowHtml(!a.collapsed)}</button><input data-arc="${i}" data-k="name" value="${esc(a.name)}" placeholder="名称" style="flex:1;min-width:0;background:transparent;border-color:transparent;font-weight:800;padding:2px 4px 2px 7px"></div><div class="row" style="flex-wrap:nowrap;gap:4px"><button type="button" class="move-btn" data-arcmove="${i},-1" ${i===0?"disabled":""} aria-label="上へ">▲</button><button type="button" class="move-btn" data-arcmove="${i},1" ${i===x.arcana.length-1?"disabled":""} aria-label="下へ">▼</button><button data-arcdel="${i}" class="danger">削除</button></div></div>${a.collapsed?"":`<div class="subbody"><textarea data-arc="${i}" data-k="content" rows="6" placeholder="内容">${esc(a.content)}</textarea></div>`}</div>`).join("") || '<div class="empty">登録はありません</div>')}
     </section>`;
+  document.querySelectorAll("[data-arctoggle]").forEach(b => b.onclick = () => { const a = x.arcana[+b.dataset.arctoggle]; a.collapsed = !a.collapsed; save(); renderFixedSections(); });
+  document.querySelectorAll("[data-arcmove]").forEach(b => b.onclick = () => { const [i,d] = b.dataset.arcmove.split(",").map(Number), j = i+d; if(!x.arcana[j]) return; [x.arcana[i],x.arcana[j]] = [x.arcana[j],x.arcana[i]]; save(x); renderFixedSections(); });
   $("toggleArcana").onclick = () => { x.collapsed.arcana = !x.collapsed.arcana; save(); renderFixedSections(); };
   if($("arcanaAdd")) $("arcanaAdd").onclick = () => { x.arcana.push({name:"",content:""}); save(x); renderFixedSections(); };
   document.querySelectorAll("[data-arc]").forEach(el => el.onchange = () => { x.arcana[+el.dataset.arc][el.dataset.k] = el.value; save(x); });
   document.querySelectorAll("[data-arcdel]").forEach(b => b.onclick = () => { x.arcana.splice(+b.dataset.arcdel,1); save(x); renderFixedSections(); });
 
+  document.querySelectorAll("input[data-spec]").forEach(el => addPickToggle(el, inp => openSpecPicker(x, +inp.dataset.spec, inp)));
+    document.querySelectorAll("input[data-spec]").forEach(el => el.onclick = () => openSpecPicker(x, +el.dataset.spec, el));
   $("toggleSkills").onclick = () => { x.collapsed.skills = !x.collapsed.skills; save(); renderFixedSections(); };
   $("toggleWeapons").onclick = () => { x.collapsed.weapons = !x.collapsed.weapons; save(); renderFixedSections(); };
   $("toggleItems").onclick = () => { x.collapsed.items = !x.collapsed.items; save(); renderFixedSections(); };
@@ -2337,7 +2603,7 @@ function renderFixedSections(){
       save(x); renderFixedSections();
     });
     $("growthBtn").onclick = () => openGrowth();
-    $("skillReset").onclick = () => { if(confirm("初期技能に戻しますか？")){ x.skills=blankSkills(+x.stats.DEX||0,+x.stats.EDU||0); syncSanMax(x); save(x); renderFixedSections(); } };
+    $("skillReset").onclick = () => { if(confirm("初期技能に戻しますか？")){ x.skills=blankSkills(+x.stats.DEX||0,+x.stats.EDU||0,x.edition); syncSanMax(x); save(x); renderFixedSections(); } };
     document.querySelectorAll("[data-sk]").forEach(el => el.onchange = () => {
       const s = x.skills[+el.dataset.sk], k = el.dataset.k;
       if(!s.custom && k==="base") return;
@@ -2509,7 +2775,7 @@ function renderTabs(){
       (x.scenarios||[]).map((s,i)=>{
         normalizeScenarioMembers(s);
         const open = !s.collapsed;
-        const headText = (s.name||"シナリオ") + (s.reading ? ` - ${s.reading} -` : "") + (s.ho ? `　￤　HO${String(s.ho).replace(/^\s*HO\s*/i,"")}` : "");
+        const headText = scnHead(s);
         const kpHtml = s.kpList.map((k,ki) =>
           `${ki>0?'<span class="scn-kp-sep">、</span>':""}<span class="scn-kp-item"><input class="name-pick" readonly data-kp="${i},${ki}" value="${esc(k)}" placeholder="${ki===0?"KP名":"SKP名"}" aria-label="KP名"><button type="button" class="scn-x-btn" data-kpdel="${i},${ki}" title="削除">×</button></span>`
         ).join("");
@@ -2520,6 +2786,9 @@ function renderTabs(){
         return `<div class="subcard"><div class="subhead"><button class="toggle-btn" data-scntoggle="${i}" style="flex:1;justify-content:flex-start;min-width:0">${arrowHtml(open)}<span class="list-ellipsis" data-list-ellipsis>${esc(headText)}</span></button><button data-scndel="${i}" class="danger">削除</button></div>${open ? `<div class="subbody">
         <label>シナリオ名</label><input data-scn="${i}" data-k="name" value="${esc(s.name||"")}">
         <label>ふりがな</label><input data-scn="${i}" data-k="reading" value="${esc(s.reading||"")}">
+        <label>END</label><input data-scn="${i}" data-k="end" value="${esc(s.end||"")}">
+        <div class="scn-label-row" style="margin-top:8px"><label>HO</label></div>
+        <div class="scn-kp-row"><span class="scn-kp-item"><input data-scn="${i}" data-k="ho" value="${esc(s.ho||"")}" aria-label="HO名"></span><span class="scn-kp-item ho-text"><input data-scn="${i}" data-k="hoText" value="${esc(s.hoText||"")}" placeholder="HO内容" aria-label="HO内容"></span></div>
         <div class="scn-members-grid">
           <div class="scn-pl-wrap">
             <div class="scn-label-row"><button type="button" class="toggle-btn scn-pl-toggle" data-pltoggle="${i}">${arrowHtml(plOpen)}<label style="cursor:pointer">PL</label></button><button type="button" class="scn-mini-add" data-pladd="${i}">+PL</button></div>
@@ -2530,18 +2799,20 @@ function renderTabs(){
               <div class="scn-label-row"><label>KP</label><button type="button" class="scn-mini-add" data-kpadd="${i}">+KP</button></div>
               <div class="scn-kp-row">${kpHtml || '<span class="hint" style="padding:0 4px">未登録</span>'}</div>
             </div>
-            <div><label>HO</label><input data-scn="${i}" data-k="ho" value="${esc(s.ho||"")}"></div>
+            
             <div class="dt-wrap"><label>通過年・通過日</label><div class="dt-frame"><input class="dt-year" data-scn="${i}" data-k="year" value="${esc(s.year||"")}" aria-label="通過年"><span class="dt-div"></span><input class="dt-date" data-scn="${i}" data-k="date" value="${esc(s.date||"")}" aria-label="通過日"><button data-scncal="${i}" class="ghost" title="カレンダーで入力" aria-label="カレンダーで入力">📅</button></div></div>
           </div>
         </div>
-        <div class="scenario-grid">${[["growth","成長"],["aftermath","後遺症・不定"]].map(([k,l])=>`<div><label>${l}</label><textarea data-scn="${i}" data-k="${k}">${esc(s[k]||"")}</textarea></div>`).join("")}</div>
+        <div class="scenario-grid">${[["aftermath","後遺症"],["indefinite","不定"]].map(([k,l])=>`<div><label>${l}</label><textarea data-scn="${i}" data-k="${k}">${esc(s[k]||"")}</textarea></div>`).join("")}</div>
+        <label>成長</label><textarea data-scn="${i}" data-k="growth">${esc(s.growth||"")}</textarea>
         <label>メモ</label><textarea data-scn="${i}" data-k="memo">${esc(s.memo||"")}</textarea>
       </div>` : ""}</div>`;
       }).join("") || '<div class="empty">シナリオはありません</div>'
     }</section>`;
     $("scenarioAdd").onclick = () => { x.scenarios.push({name:"新しいシナリオ",kpList:[],plList:[],collapsed:false}); save(x); renderTabs(); const cards = document.querySelectorAll("#tabContent .subcard"); if(cards.length) cards[cards.length-1].scrollIntoView({behavior:"smooth",block:"center"}); };
     document.querySelectorAll("[data-scntoggle]").forEach(b => b.onclick = () => { const i=+b.dataset.scntoggle; x.scenarios[i].collapsed=!x.scenarios[i].collapsed; save(); renderTabs(); });
-    document.querySelectorAll("[data-scn]").forEach(el => el.onchange = () => { x.scenarios[+el.dataset.scn][el.dataset.k]=el.value; save(x); if(el.dataset.k==="name"||el.dataset.k==="reading") renderTabs(); });
+    document.querySelectorAll("[data-scn]").forEach(el => el.onchange = () => { x.scenarios[+el.dataset.scn][el.dataset.k]=el.value; if(el.dataset.k==="ho") normalizeScenarioMembers(x.scenarios[+el.dataset.scn]); save(x); if(["name","reading","ho"].includes(el.dataset.k)) renderTabs();
+      else if(el.dataset.k==="hoText"){ const head = el.closest(".subcard")?.querySelector(".subhead .list-ellipsis"); if(head) head.textContent = scnHead(x.scenarios[+el.dataset.scn]); } });
     document.querySelectorAll("[data-kpadd]").forEach(b => b.onclick = () => {
       const s = x.scenarios[+b.dataset.kpadd];
       s.kpList.push(""); normalizeScenarioMembers(s); save(x); renderTabs();
@@ -2568,7 +2839,9 @@ function renderTabs(){
     });
     document.querySelectorAll("[data-pl]").forEach(el => el.onchange = () => {
       const [i,pi,k] = el.dataset.pl.split(","), s = x.scenarios[+i];
-      s.plList[+pi][k] = el.value.trim(); normalizeScenarioMembers(s); save(x);
+      s.plList[+pi][k] = el.value.trim();
+      if(k === "ho"){ s.plList[+pi].manual = true; s.plList[+pi].auto = false; }
+      normalizeScenarioMembers(s); save(x); renderTabs();
     });
     document.querySelectorAll("[data-plmove]").forEach(b => b.onclick = () => {
       const [i,pi,d] = b.dataset.plmove.split(",").map(Number), s = x.scenarios[i], j = pi + d;
@@ -2580,7 +2853,10 @@ function renderTabs(){
       const [i,pi] = b.dataset.pldel.split(",").map(Number), s = x.scenarios[i];
       s.plList.splice(pi,1); normalizeScenarioMembers(s); save(x); renderTabs();
     });
+    document.querySelectorAll('#tabContent [data-scn][data-k="ho"], #tabContent [data-pl$=",ho"]').forEach(el => { el.placeholder = "HO名"; addPickToggle(el, openHoPicker); });
     document.querySelectorAll("#tabContent .name-pick").forEach(el => {
+      el.placeholder = el.dataset.kp !== undefined ? "KP名" : "PL名";
+      addPickToggle(el, openNamePicker);
       el.onclick = () => openNamePicker(el);
       el.onkeydown = ev => { if(ev.key === "Enter" || ev.key === "ArrowDown"){ ev.preventDefault(); openNamePicker(el); } };
     });
@@ -2607,9 +2883,10 @@ function renderTabs(){
             bodyHtml = `<div class="subbody"><div id="memoLinks-${i}">${renderMemoSongLinks(m.title,m.content)}</div><textarea data-memo="${i}" data-k="content" rows="6">${esc(m.content)}</textarea></div>`;
           }
         }
-        return `<div class="subcard"><div class="subhead"><div class="row" style="flex:1;min-width:0;flex-wrap:nowrap;gap:0"><button class="toggle-btn" data-memo-toggle="${i}" style="flex:none;padding:2px 4px">${arrowHtml(open)}</button><input data-memo="${i}" data-k="title" value="${esc(m.title)}" ${isBirth?"readonly":""} style="flex:1;min-width:0;background:transparent;border-color:transparent;font-weight:800;padding:2px 4px 2px 7px"></div><div class="row" style="flex-wrap:nowrap;gap:4px"><button type="button" class="move-btn" data-memomove="${i},-1" ${i===0?"disabled":""} aria-label="上へ">▲</button><button type="button" class="move-btn" data-memomove="${i},1" ${i===arr.length-1?"disabled":""} aria-label="下へ">▼</button><button data-memodel="${i}" class="danger">削除</button></div></div>${bodyHtml}</div>`;
+        return `<div class="subcard"><div class="subhead"><div class="row" style="flex:1;min-width:0;flex-wrap:nowrap;gap:0"><button class="toggle-btn" data-memo-toggle="${i}" style="flex:none;padding:2px 4px">${arrowHtml(open)}</button>${t.id==="backstory"?`<button type="button" class="key-star ${m.key?"on":""}" data-key="${i}" title="キー・コネクション" aria-pressed="${!!m.key}">${m.key?"★":"☆"}</button>`:""}<input data-memo="${i}" data-k="title" value="${esc(m.title)}" ${isBirth||(t.id==="backstory"&&STORY_TITLES.includes(m.title))?"readonly":""} style="flex:1;min-width:0;background:transparent;border-color:transparent;font-weight:800;padding:2px 4px 2px 7px"></div><div class="row" style="flex-wrap:nowrap;gap:4px"><button type="button" class="move-btn" data-memomove="${i},-1" ${i===0?"disabled":""} aria-label="上へ">▲</button><button type="button" class="move-btn" data-memomove="${i},1" ${i===arr.length-1?"disabled":""} aria-label="下へ">▼</button><button data-memodel="${i}" class="danger">削除</button></div></div>${bodyHtml}</div>`;
       }).join("")
     }</section>`;
+    document.querySelectorAll("[data-key]").forEach(b => b.onclick = () => { const i = +b.dataset.key, on = !arr[i].key; arr.forEach((m,j) => { m.key = on && j === i; }); save(x); renderTabs(); });
     document.querySelectorAll("[data-memo-toggle]").forEach(b => b.onclick = () => { const i=+b.dataset.memoToggle; arr[i].collapsed=!arr[i].collapsed; save(); renderTabs(); });
     document.querySelectorAll("[data-memomove]").forEach(b => b.onclick = () => {
       const [i,d] = b.dataset.memomove.split(",").map(Number), j = i + d;
@@ -2832,7 +3109,11 @@ $("statRollBtn").onclick = () => {
     let t = 0; for(let i=0;i<n;i++) t += Math.floor(Math.random()*sides)+1;
     x.stats[k] = t + add;
   });
-  x.derived.SAN = (+x.stats.POW || 0) * 5;
+  if(x.edition === 7){
+    Object.keys(STAT_ROLL_PLAN).forEach(k => x.stats[k] *= 5);
+    x.derived.LUK = [1,2,3].reduce(n => n + Math.floor(Math.random()*6)+1, 0) * 5 + (+x.derivedMod?.LUK||0);
+  }
+  x.derived.SAN = (+x.stats.POW || 0) * (x.edition === 7 ? 1 : 5);
   normalizeChar(x); syncDerivedFromStats(x);
   x.jobBudget = calcJobBudget(x) + (+x.jobMod || 0);
   x.interestBudget = calcInterestBudget(x) + (+x.interestMod || 0);
@@ -2843,8 +3124,9 @@ const IA_PROFILE = {職業:"job",年齢:"age",性別:"gender",身長:"height",�
 const IA_STATS = ["STR","CON","POW","DEX","APP","SIZ","INT","EDU"];
 const iaTrim = s => String(s||"").replace(/^(?:[ \t\u3000]*\n)+/,"").replace(/\s+$/,"");
 const iaW = s => [...s].reduce((n,ch)=>n+(/[\u0000-\u00ff\uff61-\uff9f]/.test(ch)?1:2),0);
-function iaSplitSections(text){
+function iaSplitSections(text, ed){
   const topHeaders = new Set(["基本情報","能力値","技能値","戦闘・武器・防具","武器","防具","冒険の装備とその他の所持品","所持品","収入と財産","新たに得た知識・経験","メモ","アイコン","その他"]);
+  if(ed === 7) ["バックストーリー","装備と所持品","通過したシナリオ名"].forEach(h => topHeaders.add(h));
   const sec = {}; let cur = null;
   text.split("\n").forEach(line => {
     const m = line.match(/^【(.+?)】\s*$/);
@@ -2894,8 +3176,90 @@ function iaParseSkills(lines){
   });
   return out;
 }
+// 全角・半角のコロンと空白を同じ扱いにする（文字数は変わらない）
+const iaNorm = v => v.replace(/：/g,":").replace(/　/g," "); // 書き方のコロンと空白は全角・半角を区別しない
+const iaLabels = v => String(v||"").split("、").map(t => iaNorm(t.trim())).filter(Boolean);
+function iaFindLabel(line, rules){
+  const t = iaNorm(line); let best = null;
+  rules.forEach(r => { const at = t.indexOf(r.label); if(at >= 0 && (!best || at < best.at || (at === best.at && r.label.length > best.r.label.length))) best = {r, at}; });
+  return best && {key:best.r.key, rest:line.slice(best.at + best.r.label.length).replace(/^[\s　:：]+/,"").trim()};
+}
+const scnHead = s => (s.name||"シナリオ") + (s.reading ? ` - ${s.reading} -` : "") + (s.ho ? `　￤　HO${String(s.ho).replace(/^\s*HO\s*/i,"")}${s.hoText ? `「${s.hoText}」` : ""}` : s.hoText ? `　￤　「${s.hoText}」` : "") + (s.end ? `　￤　${s.end}` : "");
+const iaScnRules = () => SCN_FIELDS.flatMap(([key]) => iaLabels(settings.scnImport[key].label).map(label => ({key, label})));
+// 見出しから次の大きな見出しまでをシナリオ欄として抜き出す（文中の〈技能名〉の行では区切らない）
+function iaTakeScenarios(text){
+  const head = /^\s*[〈【《<＜]\s*通過(した)?シナリオ(名)?\s*[〉】》>＞]\s*$/;
+  const end = /^\s*(【(基本情報|能力値|技能値|戦闘・武器・防具|武器|防具|冒険の装備とその他の所持品|装備と所持品|所持品|収入と財産|バックストーリー|新たに得た知識・経験|メモ|アイコン|その他)】|〈(魔導書、呪文、アーティファクト|遭遇した超自然の存在)〉)\s*$/;
+  const scn = [], rest = []; let on = false;
+  text.split("\n").forEach(l => {
+    if(head.test(l)){ on = true; return; }
+    if(on && end.test(l)) on = false;
+    (on ? scn : rest).push(l);
+  });
+  return {lines:scn, rest:rest.join("\n")};
+}
 function iaParseScenarios(lines){
-  return lines.map(l => l.trim().match(/^\[(.+?)\]$/)?.[1].trim()).filter(Boolean);
+  const rules = iaScnRules(), list = [], multi = ["growth","aftermath","indefinite"];
+  let cur = null, field = null, secret = false;
+  lines.forEach(line => {
+    const t = line.trim(), head = t.match(/^\[(.+?)\]$/);
+    if(head){ cur = {name:head[1].trim(), values:{}}; list.push(cur); field = null; secret = false; return; }
+    if(!cur) return;
+    if(/^【秘匿】/.test(t)){ secret = true; field = null; return; }
+    const hit = iaFindLabel(t, rules);
+    if(hit && (!secret || t.startsWith("【"))){
+      secret = false; field = hit.key;
+      (cur.values[field] ||= []).push(hit.rest);
+      return;
+    }
+    if(/^【/.test(t) && !(field === "aftermath" && !/^【(AF|アーティファクト|呪文|魔導書|メモ)】/.test(t))){ field = null; secret = false; return; }
+    if(secret || !field) return;
+    const arr = cur.values[field];
+    if(field === "indefinite" && !t && arr.some(Boolean)) field = null;
+    else if(multi.includes(field)) arr.push(line);
+    else if(t && !arr.some(Boolean)) arr.push(t);
+  });
+  return list.map(({name, values}) => {
+    const obj = {name};
+    Object.entries(values).forEach(([k,a]) => { const v = iaTrim(a.filter((l,i) => i || l).join("\n")); if(v && settings.scnImport[k].on) obj[k] = v; });
+    if(/^\d/.test(obj.ho || "")) obj.ho = "HO" + obj.ho;
+    if(obj.date) Object.assign(obj, iaSplitYear(obj.date));
+    return obj;
+  }).filter(o => o.name);
+}
+// 固定追加タブ：書き方を指定したタブは、その後ろの内容を読み込む
+function iaImportFixedTabs(x, text){
+  const rules = settings.tabs.flatMap(t => iaLabels(t.label).map(label => ({key:t.id, label})));
+  if(!rules.length) return;
+  const stops = [...rules, ...iaScnRules()], found = {};
+  let key = null;
+  text.split("\n").forEach(line => {
+    const t = line.trim(), hit = iaFindLabel(t, stops);
+    if(hit && rules.some(r => r.key === hit.key)){ key = hit.key; (found[key] ||= []).push(hit.rest); return; }
+    if(hit || /^(\[.+\]|【.+|〈.+〉)\s*$/.test(t)){ key = null; return; }
+    if(key) found[key].push(line);
+  });
+  settings.tabs.forEach(def => {
+    const body = iaTrim((found[def.id] || []).join("\n")); if(!body) return;
+    let tab = x.tabs.find(t => t.id === def.id);
+    if(!tab) x.tabs.push(tab = makeTab(def));
+    if(tab.type === "text") setText(x, tab, body);
+    else x.itemTabs[tab.id] = [...(x.itemTabs[tab.id] || []).filter(m => m.content && m.title !== tab.title), {title:tab.title, content:body, collapsed:true}];
+    tab.fromLabel = true;
+  });
+}
+function mergeScenarios(current, incoming){
+  const out = [...current];
+  incoming.forEach(n => {
+    const old = out.find(o => o.name === n.name);
+    if(!old){ out.push(n); return; }
+    normalizeScenarioMembers(old);
+    ["ho","hoText","year","date","end","growth","aftermath","indefinite"].forEach(k => { if(!old[k] && n[k]) old[k] = n[k]; });
+    if(!old.kp && n.kpList.length) old.kpList = [...n.kpList];
+    if(!old.pl && n.plList.length) old.plList = n.plList.map(p => ({...p}));
+    normalizeScenarioMembers(old);
+  });
+  return out;
 }
 function iaTakeArcana(text){
   const lines = text.split("\n"), list = [];
@@ -2928,7 +3292,9 @@ function iaSubBlocks(lines){
 function parseIachara(text){
   text = String(text||"").replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n");
   const arc = iaTakeArcana(text); text = arc.rest;
-  const sec = iaSplitSections(text), x = makeBlank(), S = n => (sec[n]||[]);
+  const scenario = iaTakeScenarios(text); text = scenario.rest;
+  const ed = /いあきゃらテキスト\s*7版|^\s*BLD\s/m.test(text) ? 7 : 6;
+  const sec = iaSplitSections(text, ed), x = makeBlank("","",ed), S = n => (sec[n]||[]);
   const basic = S("基本情報");
   if(basic.length){
     const nm = (basic.join("\n").match(/名前\s*[:：]\s*([^\n]*)/)?.[1]||"").trim();
@@ -2950,6 +3316,7 @@ function parseIachara(text){
   let sanLine = null, tableSan = null;
   S("能力値").forEach(line => {
     let m = line.match(/^\s*正気度\s+(\d+)\s*\/\s*(\d+)\s*$/); if(m){ sanLine = [+m[1],+m[2]]; return; }
+    m = line.match(/^\s*(BLD|MOV)\s+([+-]?\d+)/); if(m){ x.derived[m[1]] = +m[2]; return; }
     m = line.match(/^\s*DB\s+(\S+)/); if(m){ x.derived.DB = m[1]; return; }
     m = line.match(/^\s*(STR|CON|POW|DEX|APP|SIZ|INT|EDU|HP|MP|正気度|IDE|幸運|知識)\s+(-?\d+)\b/); if(!m) return;
     if(IA_STATS.includes(m[1])) x.stats[m[1]] = +m[2];
@@ -2959,13 +3326,13 @@ function parseIachara(text){
   const sk = S("技能値"), jb = sk.join("\n").match(/職業ポイント\s*[:：]\s*(\d+)\s*\/\s*(\d+)/), ib = sk.join("\n").match(/興味ポイント\s*[:：]\s*(\d+)\s*\/\s*(\d+)/);
   if(jb) x.jobBudget = +jb[2]; if(ib) x.interestBudget = +ib[2];
   const dex = +x.stats.DEX||0, edu = +x.stats.EDU||0;
-  x.skills = blankSkills(dex,edu);
-  const tplBase = new Map(skillTemplate.map(([,n,b]) => [n,b])), parsedSk = iaParseSkills(sk), usedSk = new Set();
+  x.skills = blankSkills(dex,edu,ed);
+  const tplBase = new Map(tplOf(ed).map(([,n,b]) => [n,b])), parsedSk = iaParseSkills(sk), usedSk = new Set();
   parsedSk.forEach(s => {
-    const em = s.name.match(/^(運転|芸術|母国語)[（(].*[）)]$/), tplName = em ? em[1] : s.name;
+    const em = s.name.match(ed === 7 ? /^(運転|芸術|母国語|射撃|近接戦闘|科学)[（(].*[）)]$/ : /^(運転|芸術|母国語)[（(].*[）)]$/), tplName = em ? em[1] : s.name;
     let hit = x.skills.find(t => !usedSk.has(t) && !t.custom && !t.tpl && t.name === tplName && t.category === s.category) || x.skills.find(t => !usedSk.has(t) && !t.custom && !t.tpl && t.name === tplName);
     if(!hit && em && tplBase.has(tplName)){
-      hit = {category:s.category,name:tplName,base:dynBase(tplName,dex,edu,tplBase.get(tplName)),job:0,interest:0,growth:0,other:0,custom:false};
+      hit = {category:s.category,name:tplName,base:dynBase(tplName,dex,edu,tplBase.get(tplName),ed),job:0,interest:0,growth:0,other:0,custom:false};
       let last = x.skills.findIndex(t => t.name===tplName || t.tpl===tplName);
       x.skills.forEach((t,i) => { if((t.tpl||t.name)===tplName) last = i; });
       x.skills.splice(last+1,0,hit);
@@ -2974,7 +3341,7 @@ function parseIachara(text){
       usedSk.add(hit); if(s.category) hit.category = s.category;
       Object.assign(hit,{job:s.job,interest:s.interest,growth:s.growth,other:s.other});
       if(em){ hit.name = s.name; hit.tpl = tplName; }
-      if(s.base !== dynBase(tplName,dex,edu,tplBase.get(tplName))){ hit.base = s.base; hit.custom = true; delete hit.tpl; }
+      if(s.base !== ((ed === 7 ? specBase(s.name) : undefined) ?? dynBase(tplName,dex,edu,tplBase.get(tplName),ed))){ hit.base = s.base; hit.custom = true; delete hit.tpl; }
     }else{
       const ns = {category:s.category,name:s.name,base:s.base,job:s.job,interest:s.interest,growth:s.growth,other:s.other,custom:true};
       const prev = parsedSk[parsedSk.indexOf(s)-1];
@@ -2985,17 +3352,15 @@ function parseIachara(text){
   if(sanLine) x.derived.SAN = sanLine[0]; else if(tableSan!=null) x.derived.SAN = tableSan;
   x.derived.SANmax = calcSanMax(x);
   x.weapons = iaParseWeapons(S("武器"));
-  x.items = iaParseItems(S("所持品").length ? S("所持品") : S("冒険の装備とその他の所持品"));
+  x.items = iaParseItems(ed === 7 ? S("装備と所持品") : S("所持品").length ? S("所持品") : S("冒険の装備とその他の所持品"));
  const memoLines = S("メモ"), namedIdx = {};
  memoLines.forEach((l,i) => {
   const m = l.match(/^\[(キャラ設定|過去)\]\s*$/);
   if(m && !(m[1] in namedIdx)) namedIdx[m[1]] = i;
 });
   const namedStarts = Object.entries(namedIdx).sort((a,b)=>a[1]-b[1]), memoEnd = namedStarts.length ? namedStarts[0][1] : memoLines.length;
-  const memoSections = []; let ms = null, pre = [];
-  memoLines.slice(0,memoEnd).forEach(l => { const m = l.match(/^◇\s*(.+?)\s*$/); if(m){ ms = {title:m[1],lines:[]}; memoSections.push(ms); } else if(ms) ms.lines.push(l); else pre.push(l); });
-  const memoOut = memoSections.map(s => ({title:(s.title==="誕生日関連"?"誕生日":s.title),content:iaTrim(s.lines.join("\n")),collapsed:true}));
-  if(iaTrim(pre.join("\n"))) memoOut.unshift({title:"メモ",content:iaTrim(pre.join("\n")),collapsed:false});
+  const memoText = iaTrim(memoLines.slice(0,memoEnd).join("\n"));
+  const memoOut = memoText ? [{title:"メモ",content:memoText,collapsed:false}] : [];
   namedStarts.forEach(([name, i]) => {
     const nextHeading = memoLines.findIndex((line, index) =>
       index > i && /^\[.+?\]\s*$/.test(line)
@@ -3075,18 +3440,31 @@ function parseIachara(text){
   }
 
   const know = iaSubBlocks(S("新たに得た知識・経験"));
-  const parsedScn = iaParseScenarios((know["通過したシナリオ名"]||"").split("\n"));
-  x.scenarios = parsedScn.map(name => {
-    const obj = {name, reading:"", kp:"", ho:"", year:"", date:"", pl:"", growth:"", aftermath:"", memo:"", collapsed:true};
+  const parsedScn = iaParseScenarios(scenario.lines);
+  x.scenarios = parsedScn.map(found => {
+    const obj = {reading:"", kp:"", ho:"", year:"", date:"", pl:"", end:"", growth:"", aftermath:"", indefinite:"", memo:"", collapsed:true, ...found};
     normalizeScenarioMembers(obj);
     return obj;
   });
   x.arcana = arc.list;
+  if(ed === 7){
+    const heads = /^\s*\[★?(容姿の描写|イデオロギー\/信念|重要な人々|意味のある場所|秘蔵の品|特徴|負傷、傷跡|恐怖症、マニア|魔導書、呪文、アーティファクト|遭遇した超自然の存在)\]\s*$/;
+    const parts = []; let cur = null;
+    S("バックストーリー").forEach(l => { const m = l.match(heads); if(m) parts.push(cur = {title:m[1],lines:[],key:/★/.test(l)}); else cur?.lines.push(l); });
+    const story = [];
+    parts.forEach(p => {
+      if(p.title === "魔導書、呪文、アーティファクト") x.arcana.push(...iaTakeArcana(`〈${p.title}〉\n${p.lines.join("\n")}`).list);
+      else if(iaTrim(p.lines.join("\n"))) story.push({title:p.title,content:iaTrim(p.lines.join("\n")),collapsed:true,key:p.key});
+    });
+    if(story.length) x.itemTabs.backstory = story;
+  }
   if(memoOut.length){
     x.itemTabs.memo = memoOut;
     if(!x.tabs.some(t => t.id === "memo")) x.tabs.push({id:"memo",title:"メモ",type:"items"});
   }
   [["setting","キャラ設定"],["past","過去"]].forEach(([id,title]) => {
+    const own = x.tabs.find(t => t.id !== id && t.title === title && t.type === "text");
+    if(own && x[TEXT_KEYS[id]]){ x.customTexts[own.id] = x[TEXT_KEYS[id]]; x[TEXT_KEYS[id]] = ""; }
     if(x[TEXT_KEYS[id]] && !x.tabs.some(t => t.id === id)) x.tabs.push(makeTab({id,title,type:"text"}));
   });
   return x;
@@ -3153,10 +3531,21 @@ function applyTxtToCurrent(){
     if(existing) setText({...cur, customTexts:keep.customTexts}, {id:existing.id}, p.customTexts[t.id]);
     else keep.tabs.push(t);
   });
+  if(p.itemTabs.backstory && !keep.tabs.some(t => t.id === "backstory")) keep.tabs.push({id:"backstory",title:"バックストーリー",type:"items"});
+  p.tabs.filter(t => t.fromLabel).forEach(t => {
+    if(!keep.tabs.some(k => k.id === t.id)) keep.tabs.push(t);
+    if(t.type === "text" && !t.key && p.customTexts[t.id]) keep.customTexts[t.id] = p.customTexts[t.id];
+  });
   keep.itemTabs = {...cur.itemTabs};
-  Object.entries(p.itemTabs||{}).forEach(([k,a]) => { if(a.some(m => m.content)) keep.itemTabs[k] = a; });
+  Object.entries(p.itemTabs||{}).forEach(([k,a]) => {
+    if(!a.some(m => m.content)) return;
+    if(k !== "backstory"){ keep.itemTabs[k] = a; return; }
+    const out = (keep.itemTabs[k] || []).map(m => ({...m}));
+    a.forEach(n => { if(!n.content) return; const o = out.find(m => m.title === n.title); if(o) o.content = n.content; else out.push(n); });
+    keep.itemTabs[k] = out;
+  });
   ["characterSetting","pastText"].forEach(k => { if(!p[k]) keep[k] = cur[k]; });
-  keep.scenarios = [...(cur.scenarios||[]), ...p.scenarios.filter(n => !(cur.scenarios||[]).some(o => o.name === n.name))];
+  keep.scenarios = mergeScenarios(JSON.parse(JSON.stringify(cur.scenarios||[])), p.scenarios);
   keep.arcana = [...(cur.arcana||[]).filter(o => !p.arcana.some(n => n.name === o.name)), ...p.arcana];
   Object.assign(cur,pendingTxtChar,keep);
   pendingTxtChar=null;
@@ -3177,6 +3566,7 @@ $("iaRun").onclick = () => {
   let x; try{ x = parseIachara(text); }catch(err){ return alert("読み込みに失敗しました："+err.message); }
   if(!x.name) x.name = iaFileLabel || "名称未設定";
   const url = $("iaUrl").value.trim(); if(url) x.iacharaUrl = url;
+  iaImportFixedTabs(x, String($("iaText").value).replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n"));
   pendingTxtChar = normalizeChar(x);
   $("txtSummary").textContent = `${x.name}：${iaSummary(x)}`;
   $("importModal").style.display="none"; $("txtModal").style.display="flex";
@@ -3273,8 +3663,44 @@ $("jmCancel").onclick = () => { pendingJsonList = null; $("jsonMergeModal").styl
 
 $("newChar").onclick = () => { $("newName").value=$("newReading").value=""; $("modal").style.display="flex"; };
 $("cancel").onclick = () => $("modal").style.display="none";
-$("confirm").onclick = () => { const x=makeBlank($("newName").value.trim()||"新しい探索者",$("newReading").value.trim()); chars.push(x); current=x.id; $("modal").style.display="none"; save(); render(); };
-$("duplicate").onclick = () => { const orig=c(), x=JSON.parse(JSON.stringify(orig)); x.id="c"+Date.now()+Math.random().toString(16).slice(2,5); x.groupId=orig.groupId||orig.id; delete x.isGroupRep; delete x.variantLabel; x.name=(orig.name||"探索者")+"（複製）"; chars.push(x); current=x.id; save(); render(); };
+$("confirm").onclick = () => { const x=makeBlank($("newName").value.trim()||"新しい探索者",$("newReading").value.trim(),+$("newEdition").value); chars.push(x); current=x.id; $("modal").style.display="none"; save(); render(); };
+$("duplicate").onclick = () => {
+  const orig = c(), bg = document.createElement("div"); bg.className = "modal-bg dup-bg";
+  bg.innerHTML = `<div class="modal"><h2>複製する版を選択</h2><p class="hint">元は${orig.edition}版です。別の版にすると能力値を換算し、副能力値と技能の初期値を計算し直します（振り分けたポイントは引き継ぎます）。</p><div class="row">${[6,7].map(n => `<button type="button" data-ed="${n}" class="${n===orig.edition?"primary":""}">${n}版</button>`).join("")}<button type="button" data-cancel class="ghost">キャンセル</button></div></div>`;
+  document.body.appendChild(bg);
+  bg.onclick = e => {
+    if(e.target === bg || e.target.closest("[data-cancel]")) return bg.remove();
+    const b = e.target.closest("[data-ed]"); if(!b) return;
+    bg.remove();
+    const x = JSON.parse(JSON.stringify(orig)); x.id = "c"+Date.now()+Math.random().toString(16).slice(2,5); x.groupId = orig.groupId || orig.id;
+    delete x.isGroupRep; delete x.variantLabel; x.name = (orig.name||"探索者")+"（複製）";
+    convertEdition(x, +b.dataset.ed);
+    chars.push(x); current = x.id; activeTab = x.tabs[0].id; save(); render();
+  };
+};
+function convertEdition(x, ed){
+  if(x.edition === ed) return;
+  const old = x.skills || [], oldLuck = +x.derived?.LUK || 0;
+  Object.keys(x.stats || {}).forEach(k => { const v = +x.stats[k] || 0; x.stats[k] = ed === 7 ? v*5 : Math.round(v/5); });
+  x.edition = ed; x.jobCalcMode = "EDU20"; x.jobMod = 0; x.interestMod = 0;
+  Object.keys(x.derivedMod || {}).forEach(k => { x.derivedMod[k] = 0; });
+  x.skills = blankSkills(+x.stats.DEX||0, +x.stats.EDU||0, ed);
+  const alias = ed === 7 ? {"こぶし（パンチ）":"近接戦闘(格闘)","拳銃":"射撃(拳銃)","化学":"科学(化学)"} : {"近接戦闘":"こぶし（パンチ）","近接戦闘(格闘)":"こぶし（パンチ）","射撃(拳銃)":"拳銃","科学(化学)":"化学"};
+  const used = new Set();
+  old.forEach(o => {
+    const pts = {job:+o.job||0, interest:+o.interest||0, growth:+o.growth||0, other:+o.other||0};
+    if(!o.custom && !Object.values(pts).some(v => v)) return;
+    const name = alias[o.name] || o.name, fam = ed === 7 ? specFamily(name) : undefined;
+    const hit = !o.custom && x.skills.find(t => !used.has(t) && (t.name === name || (fam && t.name === fam)));
+    if(hit){ used.add(hit); Object.assign(hit, pts); if(fam && name !== fam) Object.assign(hit, {name, tpl:fam, base:specBase(name) ?? hit.base}); }
+    else x.skills.push({category:o.category, name, base:+o.base||0, ...pts, custom:true});
+  });
+  x.derived ||= {};
+  if(ed === 7) x.derived.LUK = oldLuck;
+  syncDerivedFromStats(x);
+  x.derived.DB = calcDB(x.stats.STR, x.stats.SIZ, ed);
+  x.derived.SAN = Math.min(+x.derived.SAN || 0, calcSanMax(x));
+}
 $("delete").onclick = () => { if(chars.length===1) return alert("最後の1人は削除できません"); $("deleteName").textContent = c().name || "名称未設定"; $("deleteModal").style.display = "flex"; };
 $("deleteCancel").onclick = () => $("deleteModal").style.display = "none";
 $("deleteOk").onclick = () => { $("deleteModal").style.display = "none"; if(chars.length===1) return; chars = chars.filter(x => x.id !== current); current = chars[0].id; save(); render(); toast("削除しました"); };
@@ -3339,7 +3765,15 @@ $("diceToggleBtn").onclick = () => {
 initFavicon();
 updateUndoUI();
 render();
-initAutoSave();
+if(loadFailed) alert("保存データを読み込めませんでした。編集せずに、ページを開き直してください。");
+else initAutoSave();
+if(!loadFailed && !localStorage.getItem("cocArchiveHelpSeen")){
+  const bg = document.createElement("div"); bg.className = "modal-bg help-bg";
+  bg.innerHTML = `<div class="modal"><h2>使い方・ヘルプ</h2>${$("helpBody").innerHTML}<p class="hint">この内容は「⚙ 設定」からいつでも確認できます。</p><div class="row"><button type="button" class="primary">閉じる</button></div></div>`;
+  document.body.appendChild(bg);
+  bg.querySelector("button").onclick = () => { try{ localStorage.setItem("cocArchiveHelpSeen","1"); }catch{} bg.remove(); };
+}
+})();
 </script>
 </body>
 </html>
