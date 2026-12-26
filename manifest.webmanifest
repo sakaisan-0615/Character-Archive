@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "name": "CHARACTER ARCHIVE | CoC",
+  "short_name": "CHARACTER ARCHIVE",
+  "display": "standalone",
+  "background_color": "#0e1416",
+  "theme_color": "#0e1416",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
